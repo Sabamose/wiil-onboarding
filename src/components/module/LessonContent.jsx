@@ -9,22 +9,96 @@ const content = {
         title: 'What is Wiil?',
         body: (
           <>
-            <p>Wiil is a <strong>Communication as a Service (CaaS)</strong> platform that provides businesses with AI-powered virtual assistants capable of handling customer communications across every channel — phone, web chat, SMS, and mobile.</p>
+            <p>Wiil is a <strong>Communication as a Service (CaaS)</strong> platform that deploys AI-powered virtual assistants to handle the entirety of a business's customer communications — across phone calls, web chat, SMS, and mobile app channels. Rather than offering a single chatbot or a simple IVR replacement, Wiil provides a full-stack communication layer that plugs into a business's operations, executes real transactions, and feeds structured data back to the business.</p>
+
             <div className="lesson-callout lesson-callout--info">
-              <div className="lesson-callout-title">Key Definition</div>
-              <p><strong>CaaS (Communication as a Service)</strong> means businesses subscribe to Wiil's AI assistant platform rather than building or hiring their own communication infrastructure.</p>
+              <div className="lesson-callout-title">Key Definition: Communication as a Service (CaaS)</div>
+              <p><strong>CaaS</strong> means businesses subscribe to Wiil's AI communication infrastructure as a managed service. They do not build bots, hire developers, or manage telephony. Wiil handles the entire communication stack — from provisioning phone numbers to training the AI agent on business-specific data to routing calls and messages across channels. Think of it as "Twilio + AI Agent + CRM" delivered as a single subscription.</p>
             </div>
-            <h3>Company Overview</h3>
-            <p>Wiil deploys intelligent AI assistants that can understand natural language, answer questions, book appointments, take orders, handle reservations, and transfer calls to humans — all while sounding natural and professional.</p>
-            <p>Unlike basic chatbots or IVR menus, Wiil's assistants hold real conversations. They understand context, handle multiple topics in a single interaction, and work 24 hours a day, 7 days a week without breaks.</p>
-            <h3>How It Works</h3>
+
+            <h3>How Wiil Differs from Chatbots, IVR, and Call Centers</h3>
+            <p>It is critical to understand the difference between Wiil and legacy solutions, because prospects will ask. Here is the precise comparison:</p>
+            <table className="lesson-table">
+              <thead>
+                <tr><th>Dimension</th><th>Traditional IVR</th><th>Basic Chatbot</th><th>Human Call Center</th><th>Wiil CaaS</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Conversation style</td><td>Rigid menu trees ("Press 1 for...")</td><td>Keyword matching, limited NLU</td><td>Natural but inconsistent</td><td>Natural language, multi-turn, contextual</td></tr>
+                <tr><td>Channels</td><td>Phone only</td><td>Web chat only</td><td>Phone + sometimes chat</td><td>Phone, Web (text/voice/unified), SMS, Mobile</td></tr>
+                <tr><td>Can execute actions</td><td>No (routes to humans)</td><td>Limited (FAQ only)</td><td>Yes (slow, error-prone)</td><td>Yes — books, orders, reserves, captures leads in real time</td></tr>
+                <tr><td>Availability</td><td>24/7 but useless off-hours</td><td>24/7 for text</td><td>8-12 hrs/day, business days</td><td>24/7 across all channels</td></tr>
+                <tr><td>Scalability</td><td>Infinite but no value</td><td>Moderate</td><td>Linear cost per agent</td><td>10,000+ concurrent conversations</td></tr>
+                <tr><td>Languages</td><td>1-3 pre-recorded</td><td>1-2 usually</td><td>1-3 per agent</td><td>30+ with auto-detection</td></tr>
+                <tr><td>Data output</td><td>None / call logs</td><td>Chat transcripts</td><td>Manual CRM entry</td><td>Structured data: contacts, appointments, orders, analytics</td></tr>
+              </tbody>
+            </table>
+
+            <h3>The 7 Platform Services</h3>
+            <p>Wiil is not just a conversational AI — it is a platform with seven distinct operational services that the AI agent can invoke during conversations to execute real business transactions:</p>
+            <table className="lesson-table">
+              <thead>
+                <tr><th>#</th><th>Service</th><th>What It Does</th><th>Key Actions</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td><strong>Appointments</strong></td><td>Full appointment lifecycle management</td><td>Book, reschedule, cancel, remind, assign provider</td></tr>
+                <tr><td>2</td><td><strong>Products</strong></td><td>Product catalog and ordering</td><td>Browse, search, check stock, place orders, track status</td></tr>
+                <tr><td>3</td><td><strong>Menu Orders</strong></td><td>Restaurant/food service ordering</td><td>View menu, customize items, place dine-in/takeout/delivery orders</td></tr>
+                <tr><td>4</td><td><strong>Reservations</strong></td><td>Resource reservation (tables, rooms, rentals)</td><td>Check availability, reserve, modify, cancel</td></tr>
+                <tr><td>5</td><td><strong>Inventory</strong></td><td>Stock level tracking</td><td>Query availability, low-stock alerts, bulk import</td></tr>
+                <tr><td>6</td><td><strong>Contacts</strong></td><td>Automated CRM / lead capture</td><td>Collect name, phone, email during conversation; auto-create profiles</td></tr>
+                <tr><td>7</td><td><strong>Notifications</strong></td><td>Outbound messaging</td><td>Appointment reminders, order confirmations, follow-up sequences</td></tr>
+              </tbody>
+            </table>
+
+            <h3>The 3 Channel Types</h3>
+            <p>Every Wiil deployment operates through one of three channel types, each with its own technical identifier and provisioning flow:</p>
+            <div className="lesson-stat-grid">
+              <div className="lesson-stat-card">
+                <div className="lesson-stat-value">Phone</div>
+                <div className="lesson-stat-label">Voice calls via E.164 numbers — STT/TTS pipeline — ~5 min setup</div>
+              </div>
+              <div className="lesson-stat-card">
+                <div className="lesson-stat-value">Web</div>
+                <div className="lesson-stat-label">Chat + voice widget via URL — Text/Voice/Unified modes — ~2 min setup</div>
+              </div>
+              <div className="lesson-stat-card">
+                <div className="lesson-stat-value">SMS</div>
+                <div className="lesson-stat-label">Two-way text messaging via E.164 — auto-created with phone — ~5 min setup</div>
+              </div>
+            </div>
+
+            <h3>Technical Architecture Overview</h3>
+            <p>Under the hood, Wiil is a cloud-native platform built on <strong>Google Cloud Platform (GCP)</strong> and composed of <strong>14 microservices</strong> that work together to power every conversation. Here is the high-level architecture:</p>
+            <ul>
+              <li><strong>Infrastructure:</strong> GCP (Cloud Run, Cloud SQL, Pub/Sub, Cloud Storage, Cloud Functions)</li>
+              <li><strong>Speech-to-Text (STT):</strong> Deepgram (nova-2, recommended), with fallbacks to OpenAI Whisper, Google Cloud Speech, and Cartesia</li>
+              <li><strong>Text-to-Speech (TTS):</strong> ElevenLabs (eleven_turbo_v2, recommended), with fallbacks to OpenAI TTS, Google Cloud TTS, and Cartesia</li>
+              <li><strong>LLM Providers:</strong> OpenAI (GPT-4o), Anthropic (Claude), and Google (Gemini) — configurable per agent</li>
+              <li><strong>Telephony:</strong> Twilio for phone number provisioning, call routing, and SMS delivery</li>
+              <li><strong>Real-time communication:</strong> WebRTC for browser-based voice, WebSocket for streaming</li>
+              <li><strong>API Layer:</strong> RESTful API at api.wiil.io with X-WIIL-API-Key authentication</li>
+            </ul>
+
+            <h3>How Business Data Flows Through Wiil</h3>
+            <p>Understanding the data flow is essential for explaining value to prospects. Here is the complete cycle:</p>
             <ol>
-              <li><strong>Business signs up</strong> on the Wiil Console (console.wiil.io)</li>
-              <li><strong>Configures their AI assistant</strong> — name, role, services, knowledge base</li>
-              <li><strong>Deploys across channels</strong> — gets a phone number, embeds a web widget, enables SMS</li>
-              <li><strong>Customers interact naturally</strong> — the AI handles conversations, books appointments, takes orders</li>
-              <li><strong>Business reviews results</strong> — conversations, transactions, and analytics in the console</li>
+              <li><strong>Business uploads data</strong> — Products, menu items, service catalog, availability, business hours, FAQs, and custom instructions are entered via the Console or imported via CSV/Excel/JSON</li>
+              <li><strong>AI agent accesses data on-the-fly</strong> — During a live conversation, the agent queries the business's data in real time. When a customer asks "Do you have the iPhone 16 in stock?", the agent queries the Products and Inventory services instantly</li>
+              <li><strong>Agent executes transactions</strong> — The agent does not just answer questions; it performs actions. It creates appointment records, places orders, captures contact information, and makes reservations — all within the conversation flow</li>
+              <li><strong>Results flow back to the business</strong> — Every transaction, contact, and conversation is stored and visible in the Console. Businesses see new appointments on their calendar, new orders in their queue, new leads in their CRM — all generated automatically by the AI</li>
             </ol>
+            <div className="lesson-callout lesson-callout--tip">
+              <div className="lesson-callout-title">The "CRM for AI Agents" Vision</div>
+              <p>Wiil's long-term vision is to become the data platform for AI-driven customer interactions. The real value is not just the conversations — it is the structured business data the agents produce: qualified leads, booked appointments, completed orders, customer preferences. This is why we call it "the CRM for AI Agents."</p>
+            </div>
+
+            <h3>Console V3: Business Mode vs Developer Mode</h3>
+            <p>The Wiil Console (console.wiil.io) is the web dashboard where businesses manage everything. Console V3 introduces a dual-mode toggle:</p>
+            <ul>
+              <li><strong>Business Mode:</strong> Simplified interface for business users — view conversations, manage appointments, review orders, check analytics. No technical jargon. Designed for the business owner or office manager who will use Wiil daily.</li>
+              <li><strong>Developer Mode:</strong> Full technical access — API keys, deployment configurations, agent config JSON, instruction editing, webhook URLs, channel management, and advanced settings. Designed for technical teams or Wiil staff during setup.</li>
+            </ul>
+            <p>This dual-mode approach is a key selling point: the platform is powerful enough for developers but simple enough for non-technical business owners.</p>
           </>
         ),
       },
@@ -32,22 +106,96 @@ const content = {
         title: "Qu'est-ce que Wiil ?",
         body: (
           <>
-            <p>Wiil est une plateforme <strong>Communication as a Service (CaaS)</strong> qui fournit aux entreprises des assistants virtuels alimentés par l'IA, capables de gérer les communications clients sur tous les canaux — téléphone, chat web, SMS et mobile.</p>
+            <p>Wiil est une plateforme <strong>Communication as a Service (CaaS)</strong> qui deploie des assistants virtuels alimentes par l'IA pour gerer l'integralite des communications clients d'une entreprise — par telephone, chat web, SMS et application mobile. Plutot que d'offrir un simple chatbot ou un remplacement d'IVR, Wiil fournit une couche de communication complete qui se connecte aux operations de l'entreprise, execute de vraies transactions et renvoie des donnees structurees a l'entreprise.</p>
+
             <div className="lesson-callout lesson-callout--info">
-              <div className="lesson-callout-title">Définition clé</div>
-              <p><strong>CaaS (Communication as a Service)</strong> signifie que les entreprises s'abonnent à la plateforme d'assistants IA de Wiil plutôt que de construire ou d'embaucher leur propre infrastructure de communication.</p>
+              <div className="lesson-callout-title">Definition cle : Communication as a Service (CaaS)</div>
+              <p><strong>CaaS</strong> signifie que les entreprises s'abonnent a l'infrastructure de communication IA de Wiil en tant que service gere. Elles ne construisent pas de bots, n'embauchent pas de developpeurs et ne gerent pas la telephonie. Wiil gere l'ensemble de la pile de communication — de l'approvisionnement des numeros de telephone a la formation de l'agent IA sur les donnees specifiques de l'entreprise, en passant par le routage des appels et messages sur tous les canaux. Pensez-y comme "Twilio + Agent IA + CRM" livre en un seul abonnement.</p>
             </div>
-            <h3>Aperçu de l'entreprise</h3>
-            <p>Wiil déploie des assistants IA intelligents capables de comprendre le langage naturel, répondre aux questions, prendre des rendez-vous, passer des commandes, gérer des réservations et transférer des appels à des humains — tout en étant naturels et professionnels.</p>
-            <p>Contrairement aux chatbots basiques ou aux menus IVR, les assistants de Wiil tiennent de vraies conversations. Ils comprennent le contexte, gèrent plusieurs sujets dans une seule interaction et fonctionnent 24h/24, 7j/7 sans pause.</p>
-            <h3>Comment ça marche</h3>
+
+            <h3>Comment Wiil se differencie des chatbots, IVR et centres d'appels</h3>
+            <p>Il est essentiel de comprendre la difference entre Wiil et les solutions existantes, car les prospects poseront la question. Voici la comparaison precise :</p>
+            <table className="lesson-table">
+              <thead>
+                <tr><th>Dimension</th><th>IVR traditionnel</th><th>Chatbot basique</th><th>Centre d'appels humain</th><th>Wiil CaaS</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Style de conversation</td><td>Menus rigides ("Appuyez sur 1 pour...")</td><td>Correspondance de mots-cles, NLU limite</td><td>Naturel mais incoherent</td><td>Langage naturel, multi-tours, contextuel</td></tr>
+                <tr><td>Canaux</td><td>Telephone uniquement</td><td>Chat web uniquement</td><td>Telephone + parfois chat</td><td>Telephone, Web (texte/voix/unifie), SMS, Mobile</td></tr>
+                <tr><td>Execute des actions</td><td>Non (redirige vers des humains)</td><td>Limite (FAQ uniquement)</td><td>Oui (lent, sujet aux erreurs)</td><td>Oui — reserve, commande, capture des leads en temps reel</td></tr>
+                <tr><td>Disponibilite</td><td>24/7 mais inutile hors horaires</td><td>24/7 pour le texte</td><td>8-12h/jour, jours ouvrables</td><td>24/7 sur tous les canaux</td></tr>
+                <tr><td>Scalabilite</td><td>Infinie mais sans valeur</td><td>Moderee</td><td>Cout lineaire par agent</td><td>10 000+ conversations simultanees</td></tr>
+                <tr><td>Langues</td><td>1-3 pre-enregistrees</td><td>1-2 generalement</td><td>1-3 par agent</td><td>30+ avec detection automatique</td></tr>
+                <tr><td>Donnees produites</td><td>Aucune / journaux d'appels</td><td>Transcriptions chat</td><td>Saisie CRM manuelle</td><td>Donnees structurees : contacts, RDV, commandes, analytics</td></tr>
+              </tbody>
+            </table>
+
+            <h3>Les 7 services de plateforme</h3>
+            <p>Wiil n'est pas seulement une IA conversationnelle — c'est une plateforme avec sept services operationnels distincts que l'agent IA peut invoquer pendant les conversations pour executer de vraies transactions commerciales :</p>
+            <table className="lesson-table">
+              <thead>
+                <tr><th>#</th><th>Service</th><th>Ce qu'il fait</th><th>Actions cles</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td><strong>Rendez-vous</strong></td><td>Gestion complete du cycle de vie des RDV</td><td>Reserver, replanifier, annuler, rappeler, assigner un prestataire</td></tr>
+                <tr><td>2</td><td><strong>Produits</strong></td><td>Catalogue de produits et commandes</td><td>Parcourir, rechercher, verifier le stock, passer des commandes</td></tr>
+                <tr><td>3</td><td><strong>Commandes menu</strong></td><td>Commandes de restauration</td><td>Voir le menu, personnaliser, commander sur place/a emporter/livraison</td></tr>
+                <tr><td>4</td><td><strong>Reservations</strong></td><td>Reservation de ressources (tables, chambres, locations)</td><td>Verifier la disponibilite, reserver, modifier, annuler</td></tr>
+                <tr><td>5</td><td><strong>Inventaire</strong></td><td>Suivi des niveaux de stock</td><td>Interroger la disponibilite, alertes de stock bas, import en masse</td></tr>
+                <tr><td>6</td><td><strong>Contacts</strong></td><td>CRM automatise / capture de leads</td><td>Collecter nom, telephone, email pendant la conversation ; creation auto de profils</td></tr>
+                <tr><td>7</td><td><strong>Notifications</strong></td><td>Messagerie sortante</td><td>Rappels de RDV, confirmations de commande, sequences de suivi</td></tr>
+              </tbody>
+            </table>
+
+            <h3>Les 3 types de canaux</h3>
+            <p>Chaque deploiement Wiil fonctionne via l'un des trois types de canaux, chacun avec son propre identifiant technique et flux de provisionnement :</p>
+            <div className="lesson-stat-grid">
+              <div className="lesson-stat-card">
+                <div className="lesson-stat-value">Telephone</div>
+                <div className="lesson-stat-label">Appels vocaux via numeros E.164 — pipeline STT/TTS — ~5 min de configuration</div>
+              </div>
+              <div className="lesson-stat-card">
+                <div className="lesson-stat-value">Web</div>
+                <div className="lesson-stat-label">Widget chat + voix via URL — modes Texte/Voix/Unifie — ~2 min de configuration</div>
+              </div>
+              <div className="lesson-stat-card">
+                <div className="lesson-stat-value">SMS</div>
+                <div className="lesson-stat-label">Messagerie texte bidirectionnelle via E.164 — cree auto avec le telephone — ~5 min</div>
+              </div>
+            </div>
+
+            <h3>Architecture technique</h3>
+            <p>Sous le capot, Wiil est une plateforme cloud-native construite sur <strong>Google Cloud Platform (GCP)</strong> et composee de <strong>14 microservices</strong> qui fonctionnent ensemble pour alimenter chaque conversation :</p>
+            <ul>
+              <li><strong>Infrastructure :</strong> GCP (Cloud Run, Cloud SQL, Pub/Sub, Cloud Storage, Cloud Functions)</li>
+              <li><strong>Speech-to-Text (STT) :</strong> Deepgram (nova-2, recommande), avec repli vers OpenAI Whisper, Google Cloud Speech et Cartesia</li>
+              <li><strong>Text-to-Speech (TTS) :</strong> ElevenLabs (eleven_turbo_v2, recommande), avec repli vers OpenAI TTS, Google Cloud TTS et Cartesia</li>
+              <li><strong>Fournisseurs LLM :</strong> OpenAI (GPT-4o), Anthropic (Claude) et Google (Gemini) — configurable par agent</li>
+              <li><strong>Telephonie :</strong> Twilio pour l'approvisionnement des numeros, le routage des appels et la livraison SMS</li>
+              <li><strong>Communication temps reel :</strong> WebRTC pour la voix dans le navigateur, WebSocket pour le streaming</li>
+              <li><strong>Couche API :</strong> API RESTful sur api.wiil.io avec authentification X-WIIL-API-Key</li>
+            </ul>
+
+            <h3>Comment les donnees commerciales circulent dans Wiil</h3>
+            <p>Comprendre le flux de donnees est essentiel pour expliquer la valeur aux prospects. Voici le cycle complet :</p>
             <ol>
-              <li><strong>L'entreprise s'inscrit</strong> sur la console Wiil (console.wiil.io)</li>
-              <li><strong>Configure son assistant IA</strong> — nom, rôle, services, base de connaissances</li>
-              <li><strong>Déploie sur les canaux</strong> — obtient un numéro de téléphone, intègre un widget web, active le SMS</li>
-              <li><strong>Les clients interagissent naturellement</strong> — l'IA gère les conversations, prend des rendez-vous, passe des commandes</li>
-              <li><strong>L'entreprise examine les résultats</strong> — conversations, transactions et analyses dans la console</li>
+              <li><strong>L'entreprise telecharge ses donnees</strong> — Produits, articles de menu, catalogue de services, disponibilites, horaires, FAQ et instructions personnalisees sont saisis via la Console ou importes via CSV/Excel/JSON</li>
+              <li><strong>L'agent IA accede aux donnees en temps reel</strong> — Pendant une conversation en direct, l'agent interroge les donnees de l'entreprise instantanement. Quand un client demande "Avez-vous l'iPhone 16 en stock ?", l'agent interroge les services Produits et Inventaire</li>
+              <li><strong>L'agent execute des transactions</strong> — L'agent ne se contente pas de repondre aux questions ; il effectue des actions. Il cree des rendez-vous, passe des commandes, capture des informations de contact et fait des reservations — tout dans le flux de la conversation</li>
+              <li><strong>Les resultats reviennent a l'entreprise</strong> — Chaque transaction, contact et conversation est stocke et visible dans la Console. Les entreprises voient les nouveaux RDV dans leur calendrier, les nouvelles commandes dans leur file d'attente, les nouveaux leads dans leur CRM — tout genere automatiquement par l'IA</li>
             </ol>
+            <div className="lesson-callout lesson-callout--tip">
+              <div className="lesson-callout-title">La vision "CRM pour agents IA"</div>
+              <p>La vision a long terme de Wiil est de devenir la plateforme de donnees pour les interactions client pilotees par l'IA. La vraie valeur n'est pas seulement les conversations — ce sont les donnees commerciales structurees que les agents produisent : leads qualifies, rendez-vous reserves, commandes completees, preferences clients. C'est pourquoi nous l'appelons "le CRM pour agents IA".</p>
+            </div>
+
+            <h3>Console V3 : Mode Business vs Mode Developpeur</h3>
+            <p>La Console Wiil (console.wiil.io) est le tableau de bord web ou les entreprises gerent tout. Console V3 introduit un basculement double mode :</p>
+            <ul>
+              <li><strong>Mode Business :</strong> Interface simplifiee pour les utilisateurs metier — voir les conversations, gerer les rendez-vous, examiner les commandes, consulter les analyses. Aucun jargon technique. Concu pour le proprietaire d'entreprise ou le responsable de bureau.</li>
+              <li><strong>Mode Developpeur :</strong> Acces technique complet — cles API, configurations de deploiement, JSON de config d'agent, edition d'instructions, URLs webhook, gestion des canaux et parametres avances. Concu pour les equipes techniques ou le personnel Wiil lors de la mise en place.</li>
+            </ul>
+            <p>Cette approche double mode est un argument de vente cle : la plateforme est assez puissante pour les developpeurs mais assez simple pour les proprietaires d'entreprise non techniques.</p>
           </>
         ),
       },
@@ -193,41 +341,48 @@ const content = {
         title: 'Who We Serve',
         body: (
           <>
-            <p>Wiil serves businesses across <strong>9+ industries in 9 countries</strong>, with over 25 active clients trusting our platform for their customer communications.</p>
-            <h3>Industries We Serve</h3>
+            <p>Wiil is designed for <strong>any business that receives customer calls and needs to execute transactions</strong> — appointments, orders, reservations, or lead capture. The platform auto-configures itself based on the business's industry, activating the right combination of services automatically during onboarding.</p>
+
+            <h3>Industry Auto-Configuration</h3>
+            <p>When a business selects its industry during setup, Wiil automatically enables the relevant platform services. Here is exactly what gets activated per industry:</p>
             <table className="lesson-table">
               <thead>
-                <tr><th>Industry</th><th>Primary Use Cases</th></tr>
+                <tr><th>Industry</th><th>Auto-Enabled Services</th><th>Primary AI Actions</th></tr>
               </thead>
               <tbody>
-                <tr><td>Healthcare</td><td>Patient scheduling, prescription refills, insurance verification</td></tr>
-                <tr><td>Hospitality & Hotels</td><td>Room reservations, room service, spa bookings</td></tr>
-                <tr><td>Restaurants</td><td>Table reservations, takeout & delivery orders, menu inquiries</td></tr>
-                <tr><td>Retail & E-commerce</td><td>Product discovery, order tracking, stock availability</td></tr>
-                <tr><td>Real Estate</td><td>Lead qualification, property inquiries, showing scheduling</td></tr>
-                <tr><td>Automotive</td><td>Test drive scheduling, vehicle & parts inquiries, service bookings</td></tr>
-                <tr><td>Beauty & Personal Care</td><td>Service appointments, stylist selection, product sales</td></tr>
-                <tr><td>Professional Services</td><td>Consultation booking, client intake, callback scheduling</td></tr>
-                <tr><td>Fitness & Gyms</td><td>Class bookings, personal training, membership inquiries</td></tr>
+                <tr><td><strong>Healthcare</strong></td><td>Appointments, Contacts, Notifications</td><td>Book patient visits, send reminders, capture insurance info, triage urgency</td></tr>
+                <tr><td><strong>Hospitality & Hotels</strong></td><td>Reservations, Menu Orders, Appointments</td><td>Reserve rooms, handle room service orders, book spa appointments</td></tr>
+                <tr><td><strong>Restaurants</strong></td><td>Reservations, Menu Orders, Contacts</td><td>Reserve tables, take takeout/delivery orders, handle allergen questions</td></tr>
+                <tr><td><strong>Retail & E-commerce</strong></td><td>Products, Inventory, Contacts</td><td>Search products, check stock, place orders, track deliveries</td></tr>
+                <tr><td><strong>Real Estate</strong></td><td>Contacts, Appointments</td><td>Qualify leads (budget/timeline/preferences), schedule showings, answer property questions</td></tr>
+                <tr><td><strong>Automotive</strong></td><td>Appointments, Products, Inventory</td><td>Schedule test drives and service, check vehicle/parts availability, place parts orders</td></tr>
+                <tr><td><strong>Beauty & Personal Care</strong></td><td>Appointments, Products, Inventory</td><td>Book stylist/therapist, sell products, manage waitlists</td></tr>
+                <tr><td><strong>Professional Services</strong></td><td>Appointments, Contacts</td><td>Schedule consultations, collect intake info, handle callback requests</td></tr>
+                <tr><td><strong>Fitness & Gyms</strong></td><td>Appointments, Contacts</td><td>Book classes and personal training, answer membership questions</td></tr>
               </tbody>
             </table>
-            <div className="lesson-stat-grid">
-              <div className="lesson-stat-card">
-                <div className="lesson-stat-value">9+</div>
-                <div className="lesson-stat-label">Industries</div>
-              </div>
-              <div className="lesson-stat-card">
-                <div className="lesson-stat-value">25+</div>
-                <div className="lesson-stat-label">Active clients</div>
-              </div>
-              <div className="lesson-stat-card">
-                <div className="lesson-stat-value">9</div>
-                <div className="lesson-stat-label">Countries</div>
-              </div>
+
+            <h3>The Ideal Wiil Customer Profile</h3>
+            <p>When prospecting, look for businesses that match these criteria:</p>
+            <ul>
+              <li><strong>Receives 10+ customer calls per day</strong> — enough volume that missed calls translate to real revenue loss</li>
+              <li><strong>Has transaction-based revenue</strong> — appointments, orders, or reservations that can be booked by AI</li>
+              <li><strong>Operates limited hours</strong> — staff availability doesn't match customer demand (evenings, weekends, holidays)</li>
+              <li><strong>Has 1-50 employees</strong> — large enough to benefit, small enough that hiring a call center is impractical</li>
+              <li><strong>Values customer experience</strong> — understands that unanswered calls mean lost customers</li>
+            </ul>
+
+            <h3>How Wiil's AI Adapts Per Industry</h3>
+            <p>Beyond service activation, Wiil's instruction system adapts the AI's behavior to each industry. The agent receives a <strong>role template</strong> (e.g., CUSTOMER_SUPPORT_GENERAL, SALES_REPRESENTATIVE, APPOINTMENT_MANAGER) that shapes its conversation style, tone, and decision-making. A healthcare assistant is trained to be empathetic and cautious; a restaurant assistant is trained to be enthusiastic and efficient.</p>
+
+            <div className="lesson-callout lesson-callout--info">
+              <div className="lesson-callout-title">Industry-Specific Knowledge</div>
+              <p>Each industry template includes pre-built instruction patterns. For example, the healthcare template includes HIPAA-aware language guidelines, the restaurant template includes allergen inquiry handling, and the automotive template includes test drive qualification questions. These templates accelerate setup from hours to minutes.</p>
             </div>
+
             <div className="lesson-callout lesson-callout--tip">
               <div className="lesson-callout-title">Sales Tip</div>
-              <p>The sweet spot for Wiil is any business that receives customer calls, has appointments or orders, and can't afford (or doesn't need) a full-time call center. Think: dental clinics, hotel front desks, auto dealerships, beauty salons.</p>
+              <p>The sweet spot for Wiil is any business that receives customer calls, has appointments or orders, and can't afford (or doesn't need) a full-time call center. Think: dental clinics, hotel front desks, auto dealerships, beauty salons. During the pitch, emphasize that Wiil auto-configures for their industry — they don't need to build anything from scratch.</p>
             </div>
           </>
         ),
@@ -236,41 +391,48 @@ const content = {
         title: 'Qui nous servons',
         body: (
           <>
-            <p>Wiil sert des entreprises dans <strong>9+ secteurs dans 9 pays</strong>, avec plus de 25 clients actifs faisant confiance à notre plateforme pour leurs communications clients.</p>
-            <h3>Secteurs que nous servons</h3>
+            <p>Wiil est concu pour <strong>toute entreprise qui recoit des appels clients et doit executer des transactions</strong> — rendez-vous, commandes, reservations ou capture de prospects. La plateforme se configure automatiquement selon le secteur de l'entreprise, activant la bonne combinaison de services pendant l'onboarding.</p>
+
+            <h3>Auto-configuration par secteur</h3>
+            <p>Quand une entreprise selectionne son secteur lors de l'inscription, Wiil active automatiquement les services pertinents :</p>
             <table className="lesson-table">
               <thead>
-                <tr><th>Secteur</th><th>Cas d'utilisation principaux</th></tr>
+                <tr><th>Secteur</th><th>Services auto-actives</th><th>Actions IA principales</th></tr>
               </thead>
               <tbody>
-                <tr><td>Santé</td><td>Planification des patients, renouvellements d'ordonnances, vérification d'assurance</td></tr>
-                <tr><td>Hôtellerie</td><td>Réservations de chambres, service en chambre, réservations spa</td></tr>
-                <tr><td>Restaurants</td><td>Réservations de table, commandes à emporter et livraison</td></tr>
-                <tr><td>Commerce de détail</td><td>Découverte de produits, suivi de commandes, disponibilité en stock</td></tr>
-                <tr><td>Immobilier</td><td>Qualification de prospects, demandes de propriété, planification de visites</td></tr>
-                <tr><td>Automobile</td><td>Planification d'essais routiers, demandes de véhicules et pièces</td></tr>
-                <tr><td>Beauté et soins</td><td>Rendez-vous de service, sélection de styliste, ventes de produits</td></tr>
-                <tr><td>Services professionnels</td><td>Réservation de consultations, accueil client</td></tr>
-                <tr><td>Fitness et salles</td><td>Réservations de cours, entraînement personnel, demandes d'adhésion</td></tr>
+                <tr><td><strong>Sante</strong></td><td>Rendez-vous, Contacts, Notifications</td><td>Reserver des visites, envoyer des rappels, capturer les infos d'assurance</td></tr>
+                <tr><td><strong>Hotellerie</strong></td><td>Reservations, Commandes menu, Rendez-vous</td><td>Reserver des chambres, gerer le service en chambre, reserver le spa</td></tr>
+                <tr><td><strong>Restaurants</strong></td><td>Reservations, Commandes menu, Contacts</td><td>Reserver des tables, prendre des commandes a emporter/livraison</td></tr>
+                <tr><td><strong>Commerce</strong></td><td>Produits, Inventaire, Contacts</td><td>Rechercher des produits, verifier le stock, passer des commandes</td></tr>
+                <tr><td><strong>Immobilier</strong></td><td>Contacts, Rendez-vous</td><td>Qualifier les prospects, planifier des visites, repondre aux questions</td></tr>
+                <tr><td><strong>Automobile</strong></td><td>Rendez-vous, Produits, Inventaire</td><td>Planifier des essais routiers et services, verifier la disponibilite</td></tr>
+                <tr><td><strong>Beaute</strong></td><td>Rendez-vous, Produits, Inventaire</td><td>Reserver styliste/therapeute, vendre des produits</td></tr>
+                <tr><td><strong>Services pro</strong></td><td>Rendez-vous, Contacts</td><td>Planifier des consultations, collecter les infos d'accueil</td></tr>
+                <tr><td><strong>Fitness</strong></td><td>Rendez-vous, Contacts</td><td>Reserver des cours et entrainements personnels</td></tr>
               </tbody>
             </table>
-            <div className="lesson-stat-grid">
-              <div className="lesson-stat-card">
-                <div className="lesson-stat-value">9+</div>
-                <div className="lesson-stat-label">Secteurs</div>
-              </div>
-              <div className="lesson-stat-card">
-                <div className="lesson-stat-value">25+</div>
-                <div className="lesson-stat-label">Clients actifs</div>
-              </div>
-              <div className="lesson-stat-card">
-                <div className="lesson-stat-value">9</div>
-                <div className="lesson-stat-label">Pays</div>
-              </div>
+
+            <h3>Le profil client ideal</h3>
+            <p>Lors de la prospection, cherchez les entreprises qui correspondent a ces criteres :</p>
+            <ul>
+              <li><strong>Recoit 10+ appels clients par jour</strong> — assez de volume pour que les appels manques representent de vrais revenus perdus</li>
+              <li><strong>A des revenus bases sur les transactions</strong> — rendez-vous, commandes ou reservations qui peuvent etre geres par l'IA</li>
+              <li><strong>Fonctionne avec des horaires limites</strong> — la disponibilite du personnel ne correspond pas a la demande client</li>
+              <li><strong>Compte 1-50 employes</strong> — assez grand pour beneficier, trop petit pour un centre d'appels</li>
+              <li><strong>Valorise l'experience client</strong> — comprend que les appels manques signifient des clients perdus</li>
+            </ul>
+
+            <h3>Comment l'IA de Wiil s'adapte par secteur</h3>
+            <p>Au-dela de l'activation des services, le systeme d'instructions de Wiil adapte le comportement de l'IA a chaque secteur. L'agent recoit un <strong>modele de role</strong> (ex. CUSTOMER_SUPPORT_GENERAL, SALES_REPRESENTATIVE, APPOINTMENT_MANAGER) qui faconne son style de conversation et sa prise de decision.</p>
+
+            <div className="lesson-callout lesson-callout--info">
+              <div className="lesson-callout-title">Connaissances specifiques au secteur</div>
+              <p>Chaque modele sectoriel inclut des instructions pre-construites. Par exemple, le modele sante inclut des directives de langage conformes a la confidentialite medicale, le modele restaurant inclut la gestion des allergenes, et le modele automobile inclut des questions de qualification pour les essais routiers.</p>
             </div>
+
             <div className="lesson-callout lesson-callout--tip">
               <div className="lesson-callout-title">Conseil de vente</div>
-              <p>Le point idéal pour Wiil est toute entreprise qui reçoit des appels clients, a des rendez-vous ou des commandes, et ne peut pas se permettre un centre d'appels à temps plein. Pensez : cliniques dentaires, réceptions d'hôtel, concessionnaires auto, salons de beauté.</p>
+              <p>Le point ideal pour Wiil est toute entreprise qui recoit des appels clients, a des rendez-vous ou des commandes, et ne peut pas se permettre un centre d'appels. Pendant le pitch, insistez sur le fait que Wiil se configure automatiquement pour leur secteur — ils n'ont rien a construire de zero.</p>
             </div>
           </>
         ),
@@ -286,46 +448,135 @@ const content = {
         body: (
           <>
             <p>The Wiil Phone Assistant turns any phone number into a 24/7 AI-powered receptionist. It answers calls, understands natural language, and performs real actions — all with a voice that sounds remarkably human.</p>
-            <h3>Key Capabilities</h3>
+
+            <h3>Voice Processing Pipeline (How It Actually Works)</h3>
+            <p>Understanding the voice pipeline is essential for answering technical questions. Here is exactly what happens when a customer calls a Wiil phone number:</p>
+            <ol>
+              <li><strong>Customer speaks</strong> → Audio stream captured via Twilio</li>
+              <li><strong>Speech-to-Text (STT)</strong> → Deepgram (nova-2 model) transcribes speech to text in real-time with {"<"}300ms latency</li>
+              <li><strong>AI Agent (LLM)</strong> → The transcribed text is sent to the configured LLM (GPT-4o, Claude, or Gemini) along with the conversation history, business data, and instructions</li>
+              <li><strong>Text-to-Speech (TTS)</strong> → ElevenLabs (eleven_turbo_v2) converts the AI's response to natural-sounding speech</li>
+              <li><strong>Customer hears response</strong> → Audio streamed back to the caller</li>
+            </ol>
+            <p>The entire pipeline executes in <strong>under 1 second</strong>, creating a natural conversation flow indistinguishable from a human receptionist.</p>
+
+            <h3>STT Provider Options</h3>
+            <table className="lesson-table">
+              <thead><tr><th>Provider</th><th>Model</th><th>Speed</th><th>Best For</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Deepgram</strong></td><td>nova-2</td><td>Fastest</td><td>Default — best balance of speed and accuracy</td></tr>
+                <tr><td>OpenAI</td><td>Whisper</td><td>Moderate</td><td>Highest accuracy for complex speech</td></tr>
+                <tr><td>Google Cloud</td><td>Speech-to-Text</td><td>Moderate</td><td>Enterprise compliance requirements</td></tr>
+                <tr><td>Cartesia</td><td>—</td><td>Fast</td><td>Low-latency fallback</td></tr>
+              </tbody>
+            </table>
+
+            <h3>TTS Voice Configuration</h3>
+            <p>Each assistant has a configurable voice. The voice settings include:</p>
             <ul>
-              <li><strong>Natural voice conversations</strong> — powered by ElevenLabs for human-quality speech</li>
-              <li><strong>Call transfer</strong> — seamlessly route to human agents (warm or blind transfer)</li>
-              <li><strong>Call recording</strong> — record conversations for quality assurance and training</li>
-              <li><strong>30+ languages</strong> — auto-detect caller language and respond accordingly</li>
-              <li><strong>Appointment booking</strong> — check availability and book directly during the call</li>
-              <li><strong>Order taking</strong> — handle product and menu orders by phone</li>
-              <li><strong>Lead capture</strong> — collect caller information and save to CRM</li>
+              <li><strong>Voice ID</strong> — select from ElevenLabs voice library or clone a custom voice</li>
+              <li><strong>Model</strong> — eleven_turbo_v2 (recommended for speed) or eleven_multilingual_v2 (for non-English)</li>
+              <li><strong>Stability</strong> — controls how consistent the voice sounds (0.0-1.0)</li>
+              <li><strong>Similarity Boost</strong> — how closely to match the original voice (0.0-1.0)</li>
             </ul>
+
+            <h3>Call Transfer Types</h3>
+            <table className="lesson-table">
+              <thead><tr><th>Type</th><th>How It Works</th><th>When to Use</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Warm Transfer</strong></td><td>AI briefs the human agent on the conversation context before connecting</td><td>Complex issues requiring human expertise</td></tr>
+                <tr><td><strong>Blind Transfer</strong></td><td>AI directly forwards the call to the destination number</td><td>Routine transfers (e.g., to specific departments)</td></tr>
+              </tbody>
+            </table>
+
+            <h3>Phone Number Provisioning</h3>
+            <ul>
+              <li><strong>Format:</strong> E.164 international format (e.g., +1234567890)</li>
+              <li><strong>Types:</strong> Local numbers, toll-free numbers, international numbers</li>
+              <li><strong>Provider:</strong> Twilio (provisioned automatically through the Console or API)</li>
+              <li><strong>SMS auto-enabled:</strong> When you purchase a phone number, SMS capability is automatically activated on the same number</li>
+            </ul>
+
+            <h3>Call Recording & Analytics</h3>
+            <ul>
+              <li><strong>Full recording</strong> — every call is recorded and stored for review</li>
+              <li><strong>Transcription</strong> — complete text transcript with speaker labels and timestamps</li>
+              <li><strong>Sentiment analysis</strong> — AI classifies caller sentiment (Positive, Neutral, Negative, Mixed)</li>
+              <li><strong>Action tracking</strong> — every transaction (appointment booked, order placed) is logged with the conversation</li>
+            </ul>
+
             <div className="lesson-callout lesson-callout--tip">
               <div className="lesson-callout-title">Demo Tip</div>
-              <p>During demos, have the prospect call the Wiil number live. Hearing a natural AI voice handling their specific use case is the most powerful selling tool.</p>
+              <p>During demos, have the prospect call the Wiil number live. Hearing a natural AI voice handling their specific use case is the most powerful selling tool. After the call, immediately show them the transcript, captured contact, and booked appointment in the Console.</p>
             </div>
-            <h3>Setup in Minutes</h3>
-            <p>Businesses can get a phone number and have their AI assistant answering calls within 5 minutes using the Dynamic Agent API — just one API call.</p>
           </>
         ),
       },
       fr: {
-        title: 'Assistant Téléphonique',
+        title: 'Assistant Telephonique',
         body: (
           <>
-            <p>L'assistant téléphonique Wiil transforme n'importe quel numéro de téléphone en réceptionniste IA 24/7. Il répond aux appels, comprend le langage naturel et effectue de vraies actions — le tout avec une voix remarquablement humaine.</p>
-            <h3>Capacités clés</h3>
+            <p>L'assistant telephonique Wiil transforme n'importe quel numero de telephone en receptionniste IA 24/7. Il repond aux appels, comprend le langage naturel et effectue de vraies actions — le tout avec une voix remarquablement humaine.</p>
+
+            <h3>Pipeline de traitement vocal (comment ca fonctionne)</h3>
+            <p>Voici exactement ce qui se passe quand un client appelle un numero Wiil :</p>
+            <ol>
+              <li><strong>Le client parle</strong> → Flux audio capture via Twilio</li>
+              <li><strong>Speech-to-Text (STT)</strong> → Deepgram (modele nova-2) transcrit la parole en texte en temps reel avec {"<"}300ms de latence</li>
+              <li><strong>Agent IA (LLM)</strong> → Le texte transcrit est envoye au LLM configure (GPT-4o, Claude ou Gemini) avec l'historique de conversation et les donnees metier</li>
+              <li><strong>Text-to-Speech (TTS)</strong> → ElevenLabs (eleven_turbo_v2) convertit la reponse de l'IA en parole naturelle</li>
+              <li><strong>Le client entend la reponse</strong> → Audio renvoye a l'appelant</li>
+            </ol>
+            <p>Le pipeline complet s'execute en <strong>moins d'une seconde</strong>, creant un flux de conversation naturel.</p>
+
+            <h3>Options de fournisseurs STT</h3>
+            <table className="lesson-table">
+              <thead><tr><th>Fournisseur</th><th>Modele</th><th>Vitesse</th><th>Ideal pour</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Deepgram</strong></td><td>nova-2</td><td>Plus rapide</td><td>Par defaut — meilleur equilibre vitesse/precision</td></tr>
+                <tr><td>OpenAI</td><td>Whisper</td><td>Modere</td><td>Meilleure precision pour la parole complexe</td></tr>
+                <tr><td>Google Cloud</td><td>Speech-to-Text</td><td>Modere</td><td>Exigences de conformite entreprise</td></tr>
+                <tr><td>Cartesia</td><td>—</td><td>Rapide</td><td>Repli a faible latence</td></tr>
+              </tbody>
+            </table>
+
+            <h3>Configuration de la voix TTS</h3>
             <ul>
-              <li><strong>Conversations vocales naturelles</strong> — alimentées par ElevenLabs pour une qualité de parole humaine</li>
-              <li><strong>Transfert d'appel</strong> — routage fluide vers des agents humains (transfert accompagné ou aveugle)</li>
-              <li><strong>Enregistrement d'appel</strong> — enregistrement des conversations pour l'assurance qualité</li>
-              <li><strong>30+ langues</strong> — détection automatique de la langue de l'appelant</li>
-              <li><strong>Prise de rendez-vous</strong> — vérification de disponibilité et réservation directe</li>
-              <li><strong>Prise de commande</strong> — gestion des commandes de produits et menu par téléphone</li>
-              <li><strong>Capture de prospects</strong> — collecte d'informations et sauvegarde dans le CRM</li>
+              <li><strong>Voice ID</strong> — selection dans la bibliotheque de voix ElevenLabs ou clonage de voix personnalisee</li>
+              <li><strong>Modele</strong> — eleven_turbo_v2 (recommande pour la vitesse) ou eleven_multilingual_v2 (pour les langues non-anglaises)</li>
+              <li><strong>Stabilite</strong> — controle la constance de la voix (0.0-1.0)</li>
+              <li><strong>Similarity Boost</strong> — fidelite a la voix originale (0.0-1.0)</li>
             </ul>
+
+            <h3>Types de transfert d'appel</h3>
+            <table className="lesson-table">
+              <thead><tr><th>Type</th><th>Fonctionnement</th><th>Quand l'utiliser</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Transfert accompagne</strong></td><td>L'IA informe l'agent humain du contexte avant de connecter</td><td>Problemes complexes necessitant une expertise humaine</td></tr>
+                <tr><td><strong>Transfert aveugle</strong></td><td>L'IA transfère directement l'appel au numero de destination</td><td>Transferts routiniers (ex. vers des departements specifiques)</td></tr>
+              </tbody>
+            </table>
+
+            <h3>Provisionnement des numeros</h3>
+            <ul>
+              <li><strong>Format :</strong> Format international E.164 (ex. +1234567890)</li>
+              <li><strong>Types :</strong> Numeros locaux, sans frais, internationaux</li>
+              <li><strong>Fournisseur :</strong> Twilio (provisionne automatiquement via la Console ou l'API)</li>
+              <li><strong>SMS auto-active :</strong> L'achat d'un numero active automatiquement les SMS sur ce meme numero</li>
+            </ul>
+
+            <h3>Enregistrement d'appels et analytics</h3>
+            <ul>
+              <li><strong>Enregistrement complet</strong> — chaque appel est enregistre et stocke</li>
+              <li><strong>Transcription</strong> — transcription texte complete avec labels de locuteur et horodatage</li>
+              <li><strong>Analyse de sentiment</strong> — l'IA classifie le sentiment de l'appelant (Positif, Neutre, Negatif, Mixte)</li>
+              <li><strong>Suivi des actions</strong> — chaque transaction est enregistree avec la conversation</li>
+            </ul>
+
             <div className="lesson-callout lesson-callout--tip">
-              <div className="lesson-callout-title">Conseil démo</div>
-              <p>Lors des démos, faites appeler le numéro Wiil en direct par le prospect. Entendre une voix IA naturelle gérer leur cas d'utilisation spécifique est l'outil de vente le plus puissant.</p>
+              <div className="lesson-callout-title">Conseil demo</div>
+              <p>Lors des demos, faites appeler le numero Wiil en direct par le prospect. Apres l'appel, montrez-leur immediatement la transcription, le contact capture et le rendez-vous reserve dans la Console.</p>
             </div>
-            <h3>Installation en minutes</h3>
-            <p>Les entreprises peuvent obtenir un numéro et avoir leur assistant IA opérationnel en 5 minutes grâce à l'API Dynamic Agent — un seul appel API.</p>
           </>
         ),
       },
@@ -335,22 +586,45 @@ const content = {
         title: 'Web Assistant',
         body: (
           <>
-            <p>The Wiil Web Assistant is an AI-powered chat widget that embeds directly into any website. It supports text, voice, and unified communication modes.</p>
+            <p>The Wiil Web Assistant is an AI-powered chat widget that embeds directly into any website. It supports three distinct communication modes and provides the same AI capabilities as the Phone Assistant — but through a visual, interactive interface.</p>
+
             <h3>Three Communication Modes</h3>
             <table className="lesson-table">
-              <thead><tr><th>Mode</th><th>Description</th><th>Best For</th></tr></thead>
+              <thead><tr><th>Mode</th><th>Technology</th><th>How It Works</th><th>Best For</th></tr></thead>
               <tbody>
-                <tr><td><strong>TEXT</strong></td><td>Chat messages, rich media, typing indicators</td><td>E-commerce, support pages</td></tr>
-                <tr><td><strong>VOICE</strong></td><td>Voice input/output via WebRTC, speech recognition</td><td>Accessibility, hands-free</td></tr>
-                <tr><td><strong>UNIFIED</strong></td><td>Text + Voice combined, seamless switching</td><td>Premium experience (default)</td></tr>
+                <tr><td><strong>TEXT</strong></td><td>WebSocket messaging</td><td>Chat messages with typing indicators, rich media (images, links), message history</td><td>E-commerce, support pages, documentation sites</td></tr>
+                <tr><td><strong>VOICE</strong></td><td>WebRTC audio</td><td>Browser microphone → STT (Deepgram) → AI → TTS (ElevenLabs) → speaker. Same voice pipeline as Phone Assistant</td><td>Accessibility, hands-free use, mobile browsers</td></tr>
+                <tr><td><strong>UNIFIED</strong></td><td>WebSocket + WebRTC</td><td>Both text and voice available simultaneously. User can type or speak, seamlessly switch between modes mid-conversation</td><td>Premium experience — this is the default mode</td></tr>
               </tbody>
             </table>
-            <h3>Branding & Customization</h3>
-            <p>The web widget is fully customizable — businesses can match it to their brand colors, position it left or right, and configure the greeting message. The widget loads via a simple script tag.</p>
-            <h3>Integration</h3>
-            <p>Adding Wiil to a website takes just 3 lines of code:</p>
+
+            <h3>Widget Customization Options</h3>
+            <p>Every aspect of the web widget can be branded to match the business:</p>
+            <ul>
+              <li><strong>Brand color</strong> — primary color for the widget header and buttons</li>
+              <li><strong>Position</strong> — bottom-left or bottom-right corner of the page</li>
+              <li><strong>Greeting message</strong> — customizable welcome text (e.g., "Hi! I'm Sarah, your virtual assistant.")</li>
+              <li><strong>Avatar</strong> — custom avatar image for the AI assistant</li>
+              <li><strong>Widget shape</strong> — round or square launcher button</li>
+              <li><strong>Auto-open</strong> — optionally open the widget automatically after a delay</li>
+              <li><strong>Language</strong> — default language matching the business's primary audience</li>
+            </ul>
+
+            <h3>Technical Integration</h3>
+            <p>Embedding the Web Assistant requires adding a single script tag to the website. The widget is identified by its <strong>channel ID</strong> (a URL-based identifier created in the Console). The script handles all rendering, WebSocket connections, and WebRTC setup automatically.</p>
+
+            <h3>Web Channel Architecture</h3>
+            <p>Each web deployment creates a unique channel identified by the website URL. The system tracks:</p>
+            <ul>
+              <li><strong>Visitor sessions</strong> — each web visitor gets a session that persists across page navigations</li>
+              <li><strong>Conversation continuity</strong> — if a visitor returns later, the AI can reference previous conversations</li>
+              <li><strong>Cross-channel context</strong> — if the visitor previously called the phone number, the web AI has that context</li>
+              <li><strong>Concurrent sessions</strong> — unlimited simultaneous visitors can interact with the widget</li>
+            </ul>
+
             <div className="lesson-callout lesson-callout--info">
-              <p>1. Add the Wiil script tag<br/>2. Place a div with your config ID<br/>3. Initialize the widget</p>
+              <div className="lesson-callout-title">Deployment Relationship: 1:1</div>
+              <p>Each deployment maps to exactly one channel. A business wanting both a Phone Assistant and a Web Assistant creates two separate deployments — but they share the same agent configuration and instruction set, ensuring the AI behaves consistently across both channels.</p>
             </div>
           </>
         ),
@@ -359,22 +633,43 @@ const content = {
         title: 'Assistant Web',
         body: (
           <>
-            <p>L'assistant web Wiil est un widget de chat alimenté par l'IA qui s'intègre directement dans n'importe quel site web. Il prend en charge les modes de communication texte, voix et unifié.</p>
+            <p>L'assistant web Wiil est un widget de chat alimente par l'IA qui s'integre directement dans n'importe quel site web. Il prend en charge trois modes de communication distincts et fournit les memes capacites IA que l'assistant telephonique — mais via une interface visuelle et interactive.</p>
+
             <h3>Trois modes de communication</h3>
             <table className="lesson-table">
-              <thead><tr><th>Mode</th><th>Description</th><th>Idéal pour</th></tr></thead>
+              <thead><tr><th>Mode</th><th>Technologie</th><th>Fonctionnement</th><th>Ideal pour</th></tr></thead>
               <tbody>
-                <tr><td><strong>TEXTE</strong></td><td>Messages chat, médias enrichis, indicateurs de saisie</td><td>E-commerce, pages de support</td></tr>
-                <tr><td><strong>VOIX</strong></td><td>Entrée/sortie vocale via WebRTC, reconnaissance vocale</td><td>Accessibilité, mains libres</td></tr>
-                <tr><td><strong>UNIFIÉ</strong></td><td>Texte + Voix combinés, basculement fluide</td><td>Expérience premium (par défaut)</td></tr>
+                <tr><td><strong>TEXTE</strong></td><td>WebSocket</td><td>Messages chat avec indicateurs de saisie, medias enrichis, historique</td><td>E-commerce, pages de support</td></tr>
+                <tr><td><strong>VOIX</strong></td><td>WebRTC audio</td><td>Micro navigateur → STT (Deepgram) → IA → TTS (ElevenLabs) → haut-parleur</td><td>Accessibilite, mains libres</td></tr>
+                <tr><td><strong>UNIFIE</strong></td><td>WebSocket + WebRTC</td><td>Texte et voix disponibles simultanement, basculement fluide en cours de conversation</td><td>Experience premium — mode par defaut</td></tr>
               </tbody>
             </table>
-            <h3>Branding et personnalisation</h3>
-            <p>Le widget web est entièrement personnalisable — les entreprises peuvent l'adapter à leurs couleurs de marque, le positionner à gauche ou à droite, et configurer le message d'accueil.</p>
-            <h3>Intégration</h3>
-            <p>Ajouter Wiil à un site web ne prend que 3 lignes de code :</p>
+
+            <h3>Options de personnalisation du widget</h3>
+            <ul>
+              <li><strong>Couleur de marque</strong> — couleur principale pour l'en-tete et les boutons</li>
+              <li><strong>Position</strong> — coin bas-gauche ou bas-droit de la page</li>
+              <li><strong>Message d'accueil</strong> — texte de bienvenue personnalisable</li>
+              <li><strong>Avatar</strong> — image d'avatar personnalisee pour l'assistant</li>
+              <li><strong>Forme du widget</strong> — bouton de lancement rond ou carre</li>
+              <li><strong>Ouverture automatique</strong> — ouvrir le widget automatiquement apres un delai</li>
+              <li><strong>Langue</strong> — langue par defaut correspondant a l'audience principale</li>
+            </ul>
+
+            <h3>Integration technique</h3>
+            <p>L'integration du Web Assistant necessite l'ajout d'une seule balise script au site web. Le widget est identifie par son <strong>ID de canal</strong> (un identifiant base sur l'URL cree dans la Console). Le script gere automatiquement le rendu, les connexions WebSocket et la configuration WebRTC.</p>
+
+            <h3>Architecture du canal web</h3>
+            <ul>
+              <li><strong>Sessions visiteur</strong> — chaque visiteur obtient une session persistante entre les navigations</li>
+              <li><strong>Continuite des conversations</strong> — si un visiteur revient plus tard, l'IA peut referencer les conversations precedentes</li>
+              <li><strong>Contexte cross-canal</strong> — si le visiteur a appele le numero avant, l'IA web dispose de ce contexte</li>
+              <li><strong>Sessions simultanees</strong> — nombre illimite de visiteurs simultanes</li>
+            </ul>
+
             <div className="lesson-callout lesson-callout--info">
-              <p>1. Ajouter la balise script Wiil<br/>2. Placer un div avec votre ID de configuration<br/>3. Initialiser le widget</p>
+              <div className="lesson-callout-title">Relation deploiement : 1:1</div>
+              <p>Chaque deploiement correspond a exactement un canal. Une entreprise voulant un Assistant Telephonique et un Assistant Web cree deux deploiements separes — mais ils partagent la meme configuration d'agent, assurant un comportement coherent de l'IA sur les deux canaux.</p>
             </div>
           </>
         ),
@@ -499,21 +794,55 @@ const content = {
         title: 'Appointments & Scheduling',
         body: (
           <>
-            <p>The Appointments & Scheduling service is one of Wiil's most popular features. It allows the AI assistant to manage a business's complete appointment lifecycle — from booking to reminders to rescheduling.</p>
-            <h3>What the AI Can Do</h3>
+            <p>The Appointments & Scheduling service is Wiil's most widely used feature. It gives the AI assistant complete control over a business's appointment lifecycle — from initial booking through reminders, rescheduling, cancellation, and completion tracking.</p>
+
+            <h3>What the AI Can Do During a Conversation</h3>
             <ul>
-              <li><strong>Book appointments</strong> — check real-time availability and confirm bookings</li>
-              <li><strong>Reschedule</strong> — handle change requests seamlessly</li>
-              <li><strong>Cancel</strong> — process cancellations with appropriate confirmations</li>
-              <li><strong>Send reminders</strong> — automated reminders reduce no-shows</li>
-              <li><strong>Assign providers</strong> — route appointments to specific staff members</li>
-              <li><strong>Calendar sync</strong> — integrates with Google Calendar and Outlook</li>
+              <li><strong>Check real-time availability</strong> — query open slots by date, time, and provider</li>
+              <li><strong>Book appointments</strong> — create confirmed bookings with all required details</li>
+              <li><strong>Reschedule</strong> — move existing appointments to new time slots</li>
+              <li><strong>Cancel</strong> — process cancellations and free up the time slot</li>
+              <li><strong>Assign providers</strong> — route appointments to specific staff members (e.g., "I'd like to see Dr. Smith")</li>
+              <li><strong>Send reminders</strong> — trigger automated SMS/email reminders to reduce no-shows</li>
+              <li><strong>Look up existing appointments</strong> — "When is my next appointment?" queries</li>
             </ul>
-            <h3>Appointment Lifecycle</h3>
-            <p><strong>PENDING</strong> → <strong>CONFIRMED</strong> → <strong>COMPLETED</strong> (or CANCELLED / NO_SHOW)</p>
+
+            <h3>Appointment Status Lifecycle</h3>
+            <p>Every appointment moves through a defined status flow. Understanding this is important for explaining the system:</p>
+            <table className="lesson-table">
+              <thead><tr><th>Status</th><th>Meaning</th><th>Triggered By</th></tr></thead>
+              <tbody>
+                <tr><td><strong>PENDING</strong></td><td>Appointment created, awaiting confirmation</td><td>AI books during conversation</td></tr>
+                <tr><td><strong>CONFIRMED</strong></td><td>Business or system confirms the appointment</td><td>Auto-confirm or manual confirmation</td></tr>
+                <tr><td><strong>COMPLETED</strong></td><td>Appointment took place successfully</td><td>Staff marks as complete</td></tr>
+                <tr><td><strong>CANCELLED</strong></td><td>Appointment was cancelled by customer or business</td><td>Customer request or business action</td></tr>
+                <tr><td><strong>NO_SHOW</strong></td><td>Customer did not show up</td><td>Staff marks after no-show</td></tr>
+              </tbody>
+            </table>
+
+            <h3>Appointment Data Schema</h3>
+            <p>Each appointment record contains these key fields:</p>
+            <ul>
+              <li><strong>Service type</strong> — what service is being booked (e.g., "Dental Cleaning", "Haircut")</li>
+              <li><strong>Provider</strong> — which staff member is assigned</li>
+              <li><strong>Date & time</strong> — scheduled start time with timezone support</li>
+              <li><strong>Duration</strong> — length in minutes (configurable per service type)</li>
+              <li><strong>Customer info</strong> — linked to a Contact record (name, phone, email)</li>
+              <li><strong>Notes</strong> — special instructions or requirements from the customer</li>
+              <li><strong>Recurrence</strong> — support for recurring appointments (weekly, monthly)</li>
+            </ul>
+
+            <h3>Data Import</h3>
+            <p>Businesses can bulk import their existing appointment data and service types via <strong>CSV, Excel (XLS/XLSX), or JSON</strong> files. This is critical for onboarding businesses that already have calendars full of bookings.</p>
+
+            <div className="lesson-callout lesson-callout--info">
+              <div className="lesson-callout-title">Calendar Integration</div>
+              <p>Wiil syncs with Google Calendar and Outlook. When an appointment is booked through Wiil, it appears on the business's calendar. When a slot is blocked on the calendar, the AI knows it's unavailable. This two-way sync prevents double-booking.</p>
+            </div>
+
             <div className="lesson-callout lesson-callout--tip">
               <div className="lesson-callout-title">Industries That Love This</div>
-              <p>Healthcare (patient scheduling), Beauty & Salons (stylist bookings), Automotive (service appointments), Professional Services (consultations), Fitness (class bookings).</p>
+              <p>Healthcare (patient scheduling), Beauty & Salons (stylist bookings), Automotive (service appointments), Professional Services (consultations), Fitness (class bookings). Any business where missed appointments = missed revenue.</p>
             </div>
           </>
         ),
@@ -522,21 +851,48 @@ const content = {
         title: 'Rendez-vous et planification',
         body: (
           <>
-            <p>Le service de rendez-vous et planification est l'une des fonctionnalités les plus populaires de Wiil. Il permet à l'assistant IA de gérer le cycle complet des rendez-vous — de la réservation aux rappels en passant par la replanification.</p>
-            <h3>Ce que l'IA peut faire</h3>
+            <p>Le service de rendez-vous est la fonctionnalite la plus utilisee de Wiil. Il donne a l'assistant IA un controle complet sur le cycle de vie des rendez-vous — de la reservation initiale aux rappels, replanification, annulation et suivi.</p>
+
+            <h3>Ce que l'IA peut faire pendant une conversation</h3>
             <ul>
-              <li><strong>Prendre des rendez-vous</strong> — vérifier la disponibilité en temps réel et confirmer</li>
-              <li><strong>Replanifier</strong> — gérer les demandes de changement</li>
-              <li><strong>Annuler</strong> — traiter les annulations avec les confirmations appropriées</li>
-              <li><strong>Envoyer des rappels</strong> — les rappels automatisés réduisent les absences</li>
-              <li><strong>Assigner des prestataires</strong> — router les rendez-vous vers des membres du personnel spécifiques</li>
-              <li><strong>Synchronisation calendrier</strong> — intégration avec Google Calendar et Outlook</li>
+              <li><strong>Verifier la disponibilite en temps reel</strong> — interroger les creneaux ouverts par date, heure et prestataire</li>
+              <li><strong>Reserver des rendez-vous</strong> — creer des reservations confirmees avec tous les details</li>
+              <li><strong>Replanifier</strong> — deplacer les rendez-vous existants vers de nouveaux creneaux</li>
+              <li><strong>Annuler</strong> — traiter les annulations et liberer les creneaux</li>
+              <li><strong>Assigner des prestataires</strong> — router vers un membre du personnel specifique</li>
+              <li><strong>Envoyer des rappels</strong> — declencher des rappels automatises SMS/email</li>
+              <li><strong>Consulter les rendez-vous existants</strong> — repondre a "Quand est mon prochain rendez-vous ?"</li>
             </ul>
-            <h3>Cycle de vie du rendez-vous</h3>
-            <p><strong>EN ATTENTE</strong> → <strong>CONFIRMÉ</strong> → <strong>TERMINÉ</strong> (ou ANNULÉ / ABSENT)</p>
-            <div className="lesson-callout lesson-callout--tip">
-              <div className="lesson-callout-title">Secteurs qui adorent cette fonctionnalité</div>
-              <p>Santé (planification des patients), Beauté et salons (réservations de styliste), Automobile (rendez-vous de service), Services professionnels (consultations), Fitness (réservations de cours).</p>
+
+            <h3>Cycle de vie des statuts de rendez-vous</h3>
+            <table className="lesson-table">
+              <thead><tr><th>Statut</th><th>Signification</th><th>Declenche par</th></tr></thead>
+              <tbody>
+                <tr><td><strong>PENDING</strong></td><td>Rendez-vous cree, en attente de confirmation</td><td>L'IA reserve pendant la conversation</td></tr>
+                <tr><td><strong>CONFIRMED</strong></td><td>L'entreprise ou le systeme confirme</td><td>Confirmation automatique ou manuelle</td></tr>
+                <tr><td><strong>COMPLETED</strong></td><td>Le rendez-vous a eu lieu</td><td>Le personnel marque comme termine</td></tr>
+                <tr><td><strong>CANCELLED</strong></td><td>Annule par le client ou l'entreprise</td><td>Demande du client ou action de l'entreprise</td></tr>
+                <tr><td><strong>NO_SHOW</strong></td><td>Le client ne s'est pas presente</td><td>Le personnel marque apres absence</td></tr>
+              </tbody>
+            </table>
+
+            <h3>Schema de donnees du rendez-vous</h3>
+            <ul>
+              <li><strong>Type de service</strong> — quel service est reserve (ex. "Nettoyage dentaire", "Coupe de cheveux")</li>
+              <li><strong>Prestataire</strong> — quel membre du personnel est assigne</li>
+              <li><strong>Date et heure</strong> — heure de debut programmee avec support de fuseau horaire</li>
+              <li><strong>Duree</strong> — duree en minutes (configurable par type de service)</li>
+              <li><strong>Info client</strong> — lie a un enregistrement Contact (nom, telephone, email)</li>
+              <li><strong>Notes</strong> — instructions speciales du client</li>
+              <li><strong>Recurrence</strong> — support pour rendez-vous recurrents (hebdomadaire, mensuel)</li>
+            </ul>
+
+            <h3>Import de donnees</h3>
+            <p>Les entreprises peuvent importer en masse leurs donnees de rendez-vous et types de services existants via des fichiers <strong>CSV, Excel (XLS/XLSX) ou JSON</strong>.</p>
+
+            <div className="lesson-callout lesson-callout--info">
+              <div className="lesson-callout-title">Integration calendrier</div>
+              <p>Wiil se synchronise avec Google Calendar et Outlook. Quand un rendez-vous est reserve via Wiil, il apparait dans le calendrier de l'entreprise. Quand un creneau est bloque dans le calendrier, l'IA sait qu'il est indisponible. Cette synchronisation bidirectionnelle empeche les doubles reservations.</p>
             </div>
           </>
         ),
@@ -1007,27 +1363,127 @@ const content = {
         title: 'Pricing Tiers',
         body: (
           <>
-            <p>Wiil offers a tiered pricing model designed to scale with businesses — from startups to enterprises.</p>
+            <p>Wiil uses a <strong>tiered pricing model</strong> designed to let businesses start free and scale as they grow. Every plan includes access to the core platform -- AI assistants, ElevenLabs voice synthesis, built-in CRM, the Wiil Console, and conversation analytics. Plans differ in volume allocations, number of assistants, phone numbers, and support levels.</p>
+
+            <h3>Plan Comparison</h3>
             <table className="lesson-table">
-              <thead><tr><th>Tier</th><th>Target</th><th>Key Features</th></tr></thead>
+              <thead>
+                <tr>
+                  <th>Plan</th>
+                  <th>Monthly Price</th>
+                  <th>Voice Minutes</th>
+                  <th>Chat Tickets</th>
+                  <th>Web Assistants</th>
+                  <th>Phone Assistants</th>
+                  <th>Phone Numbers</th>
+                </tr>
+              </thead>
               <tbody>
-                <tr><td><strong>Free</strong></td><td>Trial/testing</td><td>Limited conversations, basic features, single channel</td></tr>
-                <tr><td><strong>Basic</strong></td><td>Small businesses</td><td>Increased conversation limits, core services, web + phone</td></tr>
-                <tr><td><strong>Professional</strong></td><td>Growing businesses</td><td>Higher limits, full service suite, API access, 300 req/min</td></tr>
-                <tr><td><strong>Enterprise</strong></td><td>Large organizations</td><td>Custom limits, dedicated support, custom integrations, SLA</td></tr>
+                <tr>
+                  <td><strong>Free</strong></td>
+                  <td>$0</td>
+                  <td>10 min</td>
+                  <td>Limited</td>
+                  <td>1</td>
+                  <td>1</td>
+                  <td>1</td>
+                </tr>
+                <tr>
+                  <td><strong>Basic</strong></td>
+                  <td>$29.99</td>
+                  <td>316 (5 hrs)</td>
+                  <td>3,160</td>
+                  <td>2</td>
+                  <td>4</td>
+                  <td>2</td>
+                </tr>
+                <tr>
+                  <td><strong>Professional</strong></td>
+                  <td>$99</td>
+                  <td>1,042 (17 hrs)</td>
+                  <td>10,420</td>
+                  <td>5</td>
+                  <td>10</td>
+                  <td>5</td>
+                </tr>
+                <tr>
+                  <td><strong>Enterprise</strong></td>
+                  <td>$299</td>
+                  <td>3,147 (52 hrs)</td>
+                  <td>31,470</td>
+                  <td>30</td>
+                  <td>20</td>
+                  <td>10</td>
+                </tr>
               </tbody>
             </table>
-            <h3>What's Included in Every Tier</h3>
-            <ul>
-              <li>AI-powered phone and/or web assistant</li>
-              <li>Natural voice (ElevenLabs) on phone channel</li>
-              <li>Contact/lead capture (CRM)</li>
-              <li>Console access (console.wiil.io)</li>
-              <li>Conversation analytics</li>
-            </ul>
+
+            <h3>Pay-As-You-Go Overage Rates</h3>
+            <p>When a business exceeds their plan's included minutes or tickets, they are billed at pay-as-you-go rates automatically -- no service interruption occurs.</p>
+            <div className="lesson-stat-grid">
+              <div className="lesson-stat-card">
+                <div className="lesson-stat-value">$0.095</div>
+                <div className="lesson-stat-label">Per voice minute (overage)</div>
+              </div>
+              <div className="lesson-stat-card">
+                <div className="lesson-stat-value">$0.0095</div>
+                <div className="lesson-stat-label">Per chat ticket (overage)</div>
+              </div>
+            </div>
+
+            <h3>Phone Number Costs</h3>
+            <p>Phone numbers are provisioned through Wiil's telephony partners (Twilio, SignalWire). Costs vary by number type:</p>
+            <table className="lesson-table">
+              <thead>
+                <tr><th>Number Type</th><th>Monthly Fee</th><th>Per-Minute Usage</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Local</strong></td><td>$2/month</td><td>$0.045/min</td></tr>
+                <tr><td><strong>Toll-Free</strong></td><td>$5/month</td><td>$0.05/min</td></tr>
+              </tbody>
+            </table>
             <div className="lesson-callout lesson-callout--info">
-              <div className="lesson-callout-title">Rate Limits by Tier</div>
-              <p>Standard: 100 req/min | Professional: 300 req/min | Enterprise: Custom</p>
+              <div className="lesson-callout-title">Phone number fees are separate from plan pricing</div>
+              <p>The monthly phone number fee covers number provisioning and maintenance. The per-minute usage fee is for telephony carrier costs and is separate from Wiil's voice minute allocations. Make sure prospects understand this distinction.</p>
+            </div>
+
+            <h3>What Every Tier Includes</h3>
+            <p>Even on the Free plan, businesses get access to the full Wiil platform. There are no feature gates -- only volume and scale limits:</p>
+            <ul>
+              <li><strong>AI-powered assistants</strong> -- both phone and web, with full natural language understanding</li>
+              <li><strong>ElevenLabs voice synthesis</strong> -- the same premium, human-quality voice on every tier</li>
+              <li><strong>Built-in CRM</strong> -- automatic contact capture, conversation history, customer profiles</li>
+              <li><strong>Wiil Console</strong> -- full access to console.wiil.io for configuration, monitoring, and analytics</li>
+              <li><strong>Conversation analytics</strong> -- duration, sentiment, resolution status, message counts, and more</li>
+              <li><strong>Platform services</strong> -- appointment booking, order management, reservations, inventory -- available on all plans</li>
+              <li><strong>Knowledge base</strong> -- text, URL scraping, and document upload for training the AI</li>
+              <li><strong>Omnichannel deployment</strong> -- phone, web chat, and SMS channels</li>
+            </ul>
+
+            <h3>Rate Limits</h3>
+            <table className="lesson-table">
+              <thead>
+                <tr><th>Plan</th><th>API Rate Limit</th><th>Priority Support</th><th>Dedicated Account Manager</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Free / Basic</td><td>100 requests/min</td><td>No</td><td>No</td></tr>
+                <tr><td>Professional</td><td>300 requests/min</td><td>Yes</td><td>No</td></tr>
+                <tr><td>Enterprise</td><td>Custom (negotiable)</td><td>Yes</td><td>Yes</td></tr>
+              </tbody>
+            </table>
+
+            <h3>Plan Switching and Billing</h3>
+            <p>Businesses can upgrade or downgrade their plan at any time from the Wiil Console under Settings. Billing is handled with <strong>prorated billing</strong>:</p>
+            <ul>
+              <li><strong>Upgrading mid-cycle</strong> -- the business is charged the prorated difference for the remaining days in the billing period, and the new plan's allocations take effect immediately</li>
+              <li><strong>Downgrading mid-cycle</strong> -- the change takes effect at the start of the next billing cycle; the business retains their current plan's allocations until then</li>
+              <li><strong>No cancellation fees</strong> -- plans are month-to-month with no long-term contracts</li>
+              <li><strong>Annual billing</strong> -- available on Professional and Enterprise tiers at a discount (contact sales)</li>
+            </ul>
+
+            <div className="lesson-callout lesson-callout--tip">
+              <div className="lesson-callout-title">Sales Tip: Positioning the Free Tier</div>
+              <p>The Free plan is not a "limited demo" -- it is a fully functional Wiil deployment with 10 voice minutes. Use it as a closing tool: "Start free, see real results, then scale." Those 10 minutes are typically enough for 5-8 real phone conversations, which is plenty to prove value.</p>
             </div>
           </>
         ),
@@ -1036,27 +1492,127 @@ const content = {
         title: 'Niveaux de tarification',
         body: (
           <>
-            <p>Wiil propose un modèle de tarification par paliers conçu pour évoluer avec les entreprises — des startups aux grandes entreprises.</p>
+            <p>Wiil utilise un <strong>modele de tarification par paliers</strong> concu pour permettre aux entreprises de commencer gratuitement et de monter en charge a mesure qu'elles grandissent. Chaque plan inclut l'acces a la plateforme de base -- assistants IA, synthese vocale ElevenLabs, CRM integre, la Console Wiil et les analyses de conversations. Les plans different en volumes alloues, nombre d'assistants, numeros de telephone et niveaux de support.</p>
+
+            <h3>Comparaison des plans</h3>
             <table className="lesson-table">
-              <thead><tr><th>Niveau</th><th>Cible</th><th>Fonctionnalités clés</th></tr></thead>
+              <thead>
+                <tr>
+                  <th>Plan</th>
+                  <th>Prix mensuel</th>
+                  <th>Minutes vocales</th>
+                  <th>Tickets chat</th>
+                  <th>Assistants web</th>
+                  <th>Assistants tel.</th>
+                  <th>Numeros tel.</th>
+                </tr>
+              </thead>
               <tbody>
-                <tr><td><strong>Gratuit</strong></td><td>Essai/test</td><td>Conversations limitées, fonctionnalités de base, canal unique</td></tr>
-                <tr><td><strong>Basique</strong></td><td>Petites entreprises</td><td>Limites de conversation augmentées, services essentiels, web + téléphone</td></tr>
-                <tr><td><strong>Professionnel</strong></td><td>Entreprises en croissance</td><td>Limites plus élevées, suite complète, accès API, 300 req/min</td></tr>
-                <tr><td><strong>Entreprise</strong></td><td>Grandes organisations</td><td>Limites personnalisées, support dédié, intégrations personnalisées, SLA</td></tr>
+                <tr>
+                  <td><strong>Gratuit</strong></td>
+                  <td>0 $</td>
+                  <td>10 min</td>
+                  <td>Limite</td>
+                  <td>1</td>
+                  <td>1</td>
+                  <td>1</td>
+                </tr>
+                <tr>
+                  <td><strong>Basique</strong></td>
+                  <td>29,99 $</td>
+                  <td>316 (5 h)</td>
+                  <td>3 160</td>
+                  <td>2</td>
+                  <td>4</td>
+                  <td>2</td>
+                </tr>
+                <tr>
+                  <td><strong>Professionnel</strong></td>
+                  <td>99 $</td>
+                  <td>1 042 (17 h)</td>
+                  <td>10 420</td>
+                  <td>5</td>
+                  <td>10</td>
+                  <td>5</td>
+                </tr>
+                <tr>
+                  <td><strong>Entreprise</strong></td>
+                  <td>299 $</td>
+                  <td>3 147 (52 h)</td>
+                  <td>31 470</td>
+                  <td>30</td>
+                  <td>20</td>
+                  <td>10</td>
+                </tr>
               </tbody>
             </table>
-            <h3>Ce qui est inclus dans chaque niveau</h3>
-            <ul>
-              <li>Assistant téléphonique et/ou web alimenté par l'IA</li>
-              <li>Voix naturelle (ElevenLabs) sur le canal téléphonique</li>
-              <li>Capture de contacts/prospects (CRM)</li>
-              <li>Accès à la console (console.wiil.io)</li>
-              <li>Analyses de conversations</li>
-            </ul>
+
+            <h3>Tarifs de depassement (Pay-As-You-Go)</h3>
+            <p>Lorsqu'une entreprise depasse les minutes ou tickets inclus dans son plan, la facturation au depassement s'applique automatiquement -- aucune interruption de service.</p>
+            <div className="lesson-stat-grid">
+              <div className="lesson-stat-card">
+                <div className="lesson-stat-value">0,095 $</div>
+                <div className="lesson-stat-label">Par minute vocale (depassement)</div>
+              </div>
+              <div className="lesson-stat-card">
+                <div className="lesson-stat-value">0,0095 $</div>
+                <div className="lesson-stat-label">Par ticket chat (depassement)</div>
+              </div>
+            </div>
+
+            <h3>Couts des numeros de telephone</h3>
+            <p>Les numeros de telephone sont provisionnes via les partenaires telephoniques de Wiil (Twilio, SignalWire). Les couts varient selon le type :</p>
+            <table className="lesson-table">
+              <thead>
+                <tr><th>Type de numero</th><th>Frais mensuels</th><th>Usage par minute</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Local</strong></td><td>2 $/mois</td><td>0,045 $/min</td></tr>
+                <tr><td><strong>Numero vert</strong></td><td>5 $/mois</td><td>0,05 $/min</td></tr>
+              </tbody>
+            </table>
             <div className="lesson-callout lesson-callout--info">
-              <div className="lesson-callout-title">Limites de débit par niveau</div>
-              <p>Standard : 100 req/min | Professionnel : 300 req/min | Entreprise : Personnalisé</p>
+              <div className="lesson-callout-title">Les frais de numero sont separes de la tarification du plan</div>
+              <p>Les frais mensuels du numero couvrent le provisionnement et la maintenance. Les frais d'utilisation par minute sont pour les couts de l'operateur telephonique et sont separes des allocations de minutes vocales de Wiil. Assurez-vous que les prospects comprennent cette distinction.</p>
+            </div>
+
+            <h3>Ce que chaque niveau inclut</h3>
+            <p>Meme sur le plan Gratuit, les entreprises ont acces a la plateforme Wiil complete. Il n'y a pas de restrictions de fonctionnalites -- seulement des limites de volume et d'echelle :</p>
+            <ul>
+              <li><strong>Assistants alimentes par l'IA</strong> -- telephone et web, avec comprehension complete du langage naturel</li>
+              <li><strong>Synthese vocale ElevenLabs</strong> -- la meme voix premium de qualite humaine sur chaque niveau</li>
+              <li><strong>CRM integre</strong> -- capture automatique des contacts, historique des conversations, profils clients</li>
+              <li><strong>Console Wiil</strong> -- acces complet a console.wiil.io pour la configuration, le suivi et les analyses</li>
+              <li><strong>Analyses de conversations</strong> -- duree, sentiment, statut de resolution, nombre de messages, et plus</li>
+              <li><strong>Services de la plateforme</strong> -- prise de rendez-vous, gestion des commandes, reservations, inventaire -- disponibles sur tous les plans</li>
+              <li><strong>Base de connaissances</strong> -- texte, scraping d'URL et telechargement de documents pour former l'IA</li>
+              <li><strong>Deploiement omnicanal</strong> -- canaux telephone, chat web et SMS</li>
+            </ul>
+
+            <h3>Limites de debit</h3>
+            <table className="lesson-table">
+              <thead>
+                <tr><th>Plan</th><th>Limite API</th><th>Support prioritaire</th><th>Gestionnaire de compte dedie</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Gratuit / Basique</td><td>100 requetes/min</td><td>Non</td><td>Non</td></tr>
+                <tr><td>Professionnel</td><td>300 requetes/min</td><td>Oui</td><td>Non</td></tr>
+                <tr><td>Entreprise</td><td>Personnalise (negociable)</td><td>Oui</td><td>Oui</td></tr>
+              </tbody>
+            </table>
+
+            <h3>Changement de plan et facturation</h3>
+            <p>Les entreprises peuvent passer a un plan superieur ou inferieur a tout moment depuis la Console Wiil dans Parametres. La facturation est geree avec une <strong>facturation au prorata</strong> :</p>
+            <ul>
+              <li><strong>Mise a niveau en cours de cycle</strong> -- l'entreprise est facturee de la difference au prorata pour les jours restants, et les allocations du nouveau plan prennent effet immediatement</li>
+              <li><strong>Retrogradation en cours de cycle</strong> -- le changement prend effet au debut du prochain cycle de facturation ; l'entreprise conserve les allocations du plan actuel jusque-la</li>
+              <li><strong>Pas de frais d'annulation</strong> -- les plans sont au mois sans contrat a long terme</li>
+              <li><strong>Facturation annuelle</strong> -- disponible sur les niveaux Professionnel et Entreprise avec une remise (contacter les ventes)</li>
+            </ul>
+
+            <div className="lesson-callout lesson-callout--tip">
+              <div className="lesson-callout-title">Conseil de vente : Positionner le plan Gratuit</div>
+              <p>Le plan Gratuit n'est pas une "demo limitee" -- c'est un deploiement Wiil entierement fonctionnel avec 10 minutes vocales. Utilisez-le comme outil de closing : "Commencez gratuitement, voyez de vrais resultats, puis montez en charge." Ces 10 minutes suffisent generalement pour 5 a 8 vraies conversations telephoniques, ce qui est largement suffisant pour prouver la valeur.</p>
             </div>
           </>
         ),
@@ -1067,15 +1623,19 @@ const content = {
         title: 'How to Talk About Pricing',
         body: (
           <>
-            <h3>The ROI Framework</h3>
-            <p>Never lead with price — lead with value. Use this framework:</p>
+            <p>Pricing conversations can make or break a deal. The key principle is simple: <strong>never lead with price, always lead with value</strong>. By the time you mention a dollar amount, the prospect should already be thinking about how much money they are losing without Wiil.</p>
+
+            <h3>The ROI Framework (4 Steps)</h3>
+            <p>Use this structured framework in every pricing conversation. It works because it shifts the discussion from "How much does Wiil cost?" to "How much is the problem costing me?"</p>
             <ol>
-              <li><strong>Quantify the problem</strong> — "How many calls does your business miss per day?"</li>
-              <li><strong>Calculate the cost</strong> — "At $X per appointment/order, that's $Y/month in lost revenue."</li>
-              <li><strong>Show the solution cost</strong> — "Wiil costs less than a single missed appointment per day."</li>
-              <li><strong>Anchor against alternatives</strong> — "A full-time receptionist costs $3,000-5,000/month."</li>
+              <li><strong>Step 1: Quantify the problem</strong> -- Ask discovery questions to establish the pain in numbers. "How many calls does your business miss per day?" "How many go to voicemail?" "What happens to those callers?" The goal is to get a concrete number.</li>
+              <li><strong>Step 2: Calculate the cost</strong> -- Turn missed calls into missed revenue. "If you miss 10 calls per day and your average appointment is worth $200, that's $2,000 per day -- or roughly $60,000 per month in potential lost revenue." Let the prospect do the math with you.</li>
+              <li><strong>Step 3: Show the solution cost</strong> -- Now introduce Wiil's pricing in context. "The Professional plan at $99/month gives you 17 hours of voice time -- enough to handle those missed calls. That's less than the cost of a single missed appointment." The contrast should feel dramatic.</li>
+              <li><strong>Step 4: Anchor against alternatives</strong> -- Compare to what they would pay otherwise. "A full-time receptionist costs $3,000-5,000/month, works 8-hour shifts, handles one call at a time, takes vacation and sick days. Wiil costs a fraction of that and works 24/7."</li>
             </ol>
-            <h3>Anchor Against Call Centers</h3>
+
+            <h3>Anchoring Against Call Center Costs</h3>
+            <p>This is one of your most powerful comparison points. Make the economics crystal clear:</p>
             <div className="lesson-stat-grid">
               <div className="lesson-stat-card">
                 <div className="lesson-stat-value">$3-5K</div>
@@ -1094,10 +1654,43 @@ const content = {
                 <div className="lesson-stat-label">Concurrent calls (Wiil)</div>
               </div>
             </div>
-            <div className="lesson-callout lesson-callout--tip">
-              <div className="lesson-callout-title">Golden Rule</div>
-              <p>Always make pricing a conversation about ROI, not cost. The question isn't "Can we afford Wiil?" — it's "Can we afford NOT to have Wiil?"</p>
+            <p>Human agents have hard limits: they work single shifts, handle one caller at a time, require training, take sick days, go on vacation, and vary in quality. Wiil eliminates every single one of these constraints. When a prospect says "We already have a receptionist," your response should be: "Great -- Wiil handles the calls your receptionist cannot. After hours, during lunch, when they're on another line, on weekends."</p>
+
+            <h3>Anchoring Against Missed Revenue</h3>
+            <p>This is where industry-specific ROI examples become your most powerful weapon. Always customize the math to the prospect's industry:</p>
+            <table className="lesson-table">
+              <thead>
+                <tr><th>Industry</th><th>Missed Calls/Day</th><th>Avg. Transaction Value</th><th>Daily Lost Revenue</th><th>Monthly Lost Revenue</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Dental Clinic</strong></td><td>10</td><td>$200/appointment</td><td>$2,000</td><td>~$60,000</td></tr>
+                <tr><td><strong>Restaurant</strong></td><td>15</td><td>$35/takeout order</td><td>$525</td><td>~$15,750</td></tr>
+                <tr><td><strong>Real Estate</strong></td><td>3</td><td>Potential commission</td><td>Thousands</td><td>Tens of thousands</td></tr>
+                <tr><td><strong>Auto Dealership</strong></td><td>8</td><td>$150/service appointment</td><td>$1,200</td><td>~$36,000</td></tr>
+                <tr><td><strong>Beauty Salon</strong></td><td>6</td><td>$85/service</td><td>$510</td><td>~$15,300</td></tr>
+              </tbody>
+            </table>
+
+            <div className="lesson-callout lesson-callout--warning">
+              <div className="lesson-callout-title">Never say the price first</div>
+              <p>If a prospect asks "How much does it cost?" before you've established value, redirect: "It depends on your volume -- let me ask a few questions so I can recommend the right plan. How many calls does your team handle per day?" This keeps you in control of the conversation.</p>
             </div>
+
+            <h3>The Golden Question</h3>
+            <p>After you have walked through the ROI framework, ask the question that reframes the entire conversation:</p>
+            <div className="lesson-callout lesson-callout--tip">
+              <div className="lesson-callout-title">"Can you afford NOT to have Wiil?"</div>
+              <p>This question flips the script. The cost of Wiil is no longer the issue -- the cost of not having Wiil is. When a dental clinic is losing $2,000/day in missed appointments, $99/month for the Professional plan is not an expense -- it is an investment with a 600x return.</p>
+            </div>
+
+            <h3>Using the Free Trial to Close the Pricing Conversation</h3>
+            <p>If a prospect hesitates on pricing, the Free plan is your closer. It eliminates the objection entirely:</p>
+            <ul>
+              <li>"You don't have to decide on a plan today. Start with our Free tier -- 10 voice minutes, full platform access, no credit card required."</li>
+              <li>"Use it for a week. See how many calls Wiil handles that would have been missed. Then we'll look at the data together and you'll know exactly which plan makes sense."</li>
+              <li>"Most businesses upgrade within the first week because the ROI is obvious from the first day."</li>
+            </ul>
+            <p>The Free trial is not a concession -- it is a strategic tool. Once a business sees Wiil handling real calls, the upgrade conversation becomes about which plan, not whether to buy.</p>
           </>
         ),
       },
@@ -1105,37 +1698,74 @@ const content = {
         title: 'Comment parler de la tarification',
         body: (
           <>
-            <h3>Le cadre ROI</h3>
-            <p>Ne commencez jamais par le prix — commencez par la valeur. Utilisez ce cadre :</p>
+            <p>Les conversations sur la tarification peuvent faire ou defaire une affaire. Le principe cle est simple : <strong>ne commencez jamais par le prix, commencez toujours par la valeur</strong>. Au moment ou vous mentionnez un montant, le prospect devrait deja penser a combien d'argent il perd sans Wiil.</p>
+
+            <h3>Le cadre ROI (4 etapes)</h3>
+            <p>Utilisez ce cadre structure dans chaque conversation sur la tarification. Il fonctionne car il deplace la discussion de "Combien coute Wiil ?" a "Combien me coute le probleme ?"</p>
             <ol>
-              <li><strong>Quantifier le problème</strong> — "Combien d'appels votre entreprise manque-t-elle par jour ?"</li>
-              <li><strong>Calculer le coût</strong> — "À X $ par rendez-vous/commande, c'est Y $/mois de revenus perdus."</li>
-              <li><strong>Montrer le coût de la solution</strong> — "Wiil coûte moins qu'un seul rendez-vous manqué par jour."</li>
-              <li><strong>Ancrer par rapport aux alternatives</strong> — "Un réceptionniste à temps plein coûte 3 000-5 000 $/mois."</li>
+              <li><strong>Etape 1 : Quantifier le probleme</strong> -- Posez des questions de decouverte pour etablir la douleur en chiffres. "Combien d'appels votre entreprise manque-t-elle par jour ?" "Combien vont sur la messagerie ?" "Que se passe-t-il avec ces appelants ?" L'objectif est d'obtenir un chiffre concret.</li>
+              <li><strong>Etape 2 : Calculer le cout</strong> -- Transformez les appels manques en revenus manques. "Si vous manquez 10 appels par jour et que votre rendez-vous moyen vaut 200 $, c'est 2 000 $ par jour -- soit environ 60 000 $ par mois de revenus potentiellement perdus." Laissez le prospect faire le calcul avec vous.</li>
+              <li><strong>Etape 3 : Montrer le cout de la solution</strong> -- Presentez maintenant la tarification de Wiil en contexte. "Le plan Professionnel a 99 $/mois vous donne 17 heures de temps vocal -- suffisant pour gerer ces appels manques. C'est moins que le cout d'un seul rendez-vous manque." Le contraste doit etre frappant.</li>
+              <li><strong>Etape 4 : Ancrer par rapport aux alternatives</strong> -- Comparez a ce qu'ils paieraient autrement. "Un receptionniste a temps plein coute 3 000-5 000 $/mois, travaille en postes de 8 heures, gere un appel a la fois, prend des vacances et des conges maladie. Wiil coute une fraction de cela et fonctionne 24/7."</li>
             </ol>
-            <h3>Ancrer par rapport aux centres d'appels</h3>
+
+            <h3>Ancrer par rapport aux couts des centres d'appels</h3>
+            <p>C'est l'un de vos points de comparaison les plus puissants. Rendez l'economie parfaitement claire :</p>
             <div className="lesson-stat-grid">
               <div className="lesson-stat-card">
                 <div className="lesson-stat-value">3-5K $</div>
-                <div className="lesson-stat-label">Coût mensuel par agent humain</div>
+                <div className="lesson-stat-label">Cout mensuel par agent humain</div>
               </div>
               <div className="lesson-stat-card">
                 <div className="lesson-stat-value">8 h</div>
-                <div className="lesson-stat-label">Durée d'un poste humain</div>
+                <div className="lesson-stat-label">Duree d'un poste humain</div>
               </div>
               <div className="lesson-stat-card">
                 <div className="lesson-stat-value">1</div>
-                <div className="lesson-stat-label">Appel à la fois (humain)</div>
+                <div className="lesson-stat-label">Appel a la fois (humain)</div>
               </div>
               <div className="lesson-stat-card">
                 <div className="lesson-stat-value">10K+</div>
-                <div className="lesson-stat-label">Appels simultanés (Wiil)</div>
+                <div className="lesson-stat-label">Appels simultanes (Wiil)</div>
               </div>
             </div>
-            <div className="lesson-callout lesson-callout--tip">
-              <div className="lesson-callout-title">Règle d'or</div>
-              <p>Faites toujours de la tarification une conversation sur le ROI, pas sur le coût. La question n'est pas « Pouvons-nous nous permettre Wiil ? » — c'est « Pouvons-nous nous permettre de NE PAS avoir Wiil ? »</p>
+            <p>Les agents humains ont des limites strictes : ils travaillent en postes uniques, gerent un appelant a la fois, necessitent une formation, prennent des conges maladie, partent en vacances et varient en qualite. Wiil elimine chacune de ces contraintes. Quand un prospect dit "Nous avons deja un receptionniste", votre reponse devrait etre : "Parfait -- Wiil gere les appels que votre receptionniste ne peut pas prendre. Apres les heures, pendant le dejeuner, quand il est en ligne, le week-end."</p>
+
+            <h3>Ancrer par rapport aux revenus manques</h3>
+            <p>C'est la que les exemples de ROI specifiques a l'industrie deviennent votre arme la plus puissante. Personnalisez toujours le calcul pour le secteur du prospect :</p>
+            <table className="lesson-table">
+              <thead>
+                <tr><th>Secteur</th><th>Appels manques/jour</th><th>Valeur moy. transaction</th><th>Revenus perdus/jour</th><th>Revenus perdus/mois</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Clinique dentaire</strong></td><td>10</td><td>200 $/rdv</td><td>2 000 $</td><td>~60 000 $</td></tr>
+                <tr><td><strong>Restaurant</strong></td><td>15</td><td>35 $/commande</td><td>525 $</td><td>~15 750 $</td></tr>
+                <tr><td><strong>Immobilier</strong></td><td>3</td><td>Commission potentielle</td><td>Milliers</td><td>Dizaines de milliers</td></tr>
+                <tr><td><strong>Concessionnaire auto</strong></td><td>8</td><td>150 $/rdv service</td><td>1 200 $</td><td>~36 000 $</td></tr>
+                <tr><td><strong>Salon de beaute</strong></td><td>6</td><td>85 $/service</td><td>510 $</td><td>~15 300 $</td></tr>
+              </tbody>
+            </table>
+
+            <div className="lesson-callout lesson-callout--warning">
+              <div className="lesson-callout-title">Ne dites jamais le prix en premier</div>
+              <p>Si un prospect demande "Combien ca coute ?" avant que vous ayez etabli la valeur, redirigez : "Cela depend de votre volume -- laissez-moi vous poser quelques questions pour recommander le bon plan. Combien d'appels votre equipe gere-t-elle par jour ?" Cela vous garde en controle de la conversation.</p>
             </div>
+
+            <h3>La question en or</h3>
+            <p>Apres avoir presente le cadre ROI, posez la question qui recadre toute la conversation :</p>
+            <div className="lesson-callout lesson-callout--tip">
+              <div className="lesson-callout-title">"Pouvez-vous vous permettre de NE PAS avoir Wiil ?"</div>
+              <p>Cette question inverse la perspective. Le cout de Wiil n'est plus le probleme -- c'est le cout de ne pas avoir Wiil. Quand une clinique dentaire perd 2 000 $/jour en rendez-vous manques, 99 $/mois pour le plan Professionnel n'est pas une depense -- c'est un investissement avec un retour de 600x.</p>
+            </div>
+
+            <h3>Utiliser l'essai gratuit pour conclure la conversation tarifaire</h3>
+            <p>Si un prospect hesite sur la tarification, le plan Gratuit est votre argument de cloture. Il elimine completement l'objection :</p>
+            <ul>
+              <li>"Vous n'avez pas a decider d'un plan aujourd'hui. Commencez avec notre niveau Gratuit -- 10 minutes vocales, acces complet a la plateforme, pas de carte de credit requise."</li>
+              <li>"Utilisez-le pendant une semaine. Voyez combien d'appels Wiil gere qui auraient ete manques. Ensuite nous regarderons les donnees ensemble et vous saurez exactement quel plan convient."</li>
+              <li>"La plupart des entreprises passent a un niveau superieur des la premiere semaine car le ROI est evident des le premier jour."</li>
+            </ul>
+            <p>L'essai gratuit n'est pas une concession -- c'est un outil strategique. Une fois qu'une entreprise voit Wiil gerer de vrais appels, la conversation de mise a niveau porte sur quel plan, pas sur acheter ou non.</p>
           </>
         ),
       },
@@ -1145,34 +1775,75 @@ const content = {
         title: 'Competitive Landscape',
         body: (
           <>
-            <h3>Wiil vs. Traditional IVR</h3>
+            <p>Understanding the competitive landscape is essential for positioning Wiil effectively. You will encounter three primary categories of competitors: traditional IVR systems, live answering services, and other AI platforms. Each has fundamental limitations that Wiil solves.</p>
+
+            <h3>Wiil vs. Traditional IVR Systems</h3>
+            <p>Interactive Voice Response (IVR) systems are the "Press 1 for sales, Press 2 for support" menus that most people are familiar with. They have been the standard for decades, but they are fundamentally limited by their rigid, tree-based architecture.</p>
             <table className="lesson-table">
-              <thead><tr><th>Feature</th><th>IVR</th><th>Wiil</th></tr></thead>
+              <thead><tr><th>Dimension</th><th>Traditional IVR</th><th>Wiil</th></tr></thead>
               <tbody>
-                <tr><td>Experience</td><td>"Press 1 for..." menus</td><td>Natural conversation</td></tr>
-                <tr><td>Intelligence</td><td>Fixed menu tree</td><td>AI understanding</td></tr>
-                <tr><td>Actions</td><td>Route calls only</td><td>Book, order, schedule</td></tr>
-                <tr><td>Languages</td><td>Pre-recorded prompts</td><td>30+ languages, dynamic</td></tr>
+                <tr><td><strong>User Experience</strong></td><td>"Press 1 for..." menus, frustrating navigation</td><td>Natural conversation -- caller speaks freely</td></tr>
+                <tr><td><strong>Intelligence</strong></td><td>Fixed decision tree, no understanding</td><td>AI-powered NLU, understands intent and context</td></tr>
+                <tr><td><strong>Actions</strong></td><td>Route calls to departments only</td><td>Book appointments, take orders, manage reservations, capture leads</td></tr>
+                <tr><td><strong>Languages</strong></td><td>Pre-recorded prompts per language (expensive to add)</td><td>30+ languages, dynamically detected and switched</td></tr>
+                <tr><td><strong>Customization</strong></td><td>Requires developer to change menu tree</td><td>Business user updates knowledge base in console</td></tr>
+                <tr><td><strong>Setup Time</strong></td><td>Weeks to months with vendor</td><td>Minutes via console or Dynamic Agent API</td></tr>
+                <tr><td><strong>Customer Satisfaction</strong></td><td>Low -- callers frequently abandon</td><td>High -- natural, fast, resolves issues on first call</td></tr>
               </tbody>
             </table>
+            <div className="lesson-callout lesson-callout--info">
+              <div className="lesson-callout-title">Key selling point vs IVR</div>
+              <p>When a prospect says "We already have an IVR," ask them: "How many callers press 0 to speak to a human because they can't navigate the menu? How many just hang up?" IVR systems were designed to reduce call center load, not to serve customers. Wiil actually resolves customer needs.</p>
+            </div>
+
             <h3>Wiil vs. Live Answering Services</h3>
+            <p>Live answering services employ human operators to answer calls on behalf of businesses. They provide a personal touch but come with severe limitations in cost, scalability, and capability.</p>
             <table className="lesson-table">
-              <thead><tr><th>Feature</th><th>Live Answering</th><th>Wiil</th></tr></thead>
+              <thead><tr><th>Dimension</th><th>Live Answering Service</th><th>Wiil</th></tr></thead>
               <tbody>
-                <tr><td>Availability</td><td>Business hours</td><td>24/7/365</td></tr>
-                <tr><td>Capacity</td><td>1 call at a time</td><td>10,000+ concurrent</td></tr>
-                <tr><td>Cost</td><td>$3-5K/month/agent</td><td>Fraction of cost</td></tr>
-                <tr><td>Consistency</td><td>Varies by person</td><td>100% consistent</td></tr>
-                <tr><td>Transactions</td><td>Message taking only</td><td>Full booking/ordering</td></tr>
+                <tr><td><strong>Availability</strong></td><td>Business hours only (or expensive after-hours add-on)</td><td>24/7/365 -- no exceptions</td></tr>
+                <tr><td><strong>Capacity</strong></td><td>1 call at a time per agent</td><td>10,000+ concurrent conversations</td></tr>
+                <tr><td><strong>Cost</strong></td><td>$3,000-5,000/month per agent</td><td>Starting at $29.99/month</td></tr>
+                <tr><td><strong>Consistency</strong></td><td>Varies by operator -- mood, knowledge, experience</td><td>100% consistent -- same quality every time</td></tr>
+                <tr><td><strong>Transactions</strong></td><td>Message taking and basic call routing only</td><td>Full transactional capability -- booking, ordering, reservations</td></tr>
+                <tr><td><strong>Languages</strong></td><td>Typically 1-2 languages per operator</td><td>30+ languages with automatic detection</td></tr>
+                <tr><td><strong>Training</strong></td><td>Weeks of onboarding, ongoing supervision</td><td>Knowledge base updates in minutes</td></tr>
+                <tr><td><strong>Sick Days/Turnover</strong></td><td>Yes -- creates coverage gaps</td><td>Never -- AI is always available</td></tr>
               </tbody>
             </table>
+            <div className="lesson-callout lesson-callout--tip">
+              <div className="lesson-callout-title">Handling the "but humans are better" objection</div>
+              <p>When a prospect says "We prefer the human touch," agree with them: "You're right -- personal service matters. But Wiil doesn't replace your team. It handles the calls your team cannot: after hours, during peak times, on holidays, when everyone is busy with in-person customers. Wiil ensures no call goes unanswered, and it can transfer to a human whenever needed."</p>
+            </div>
+
             <h3>Wiil vs. Other AI Platforms</h3>
-            <p>Wiil's key differentiators vs. generic AI chatbot platforms:</p>
+            <p>The AI assistant market is growing rapidly, but most competitors fall into the "chatbot" category -- text-only, Q&A-focused, with no real business operations built in. Here is how Wiil differs:</p>
+            <table className="lesson-table">
+              <thead><tr><th>Capability</th><th>Typical AI Chatbot</th><th>Wiil</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Channels</strong></td><td>Web chat only (some add SMS)</td><td>Phone + Web + SMS -- true omnichannel with unified context</td></tr>
+                <tr><td><strong>Voice</strong></td><td>None or basic TTS</td><td>ElevenLabs premium voice, Deepgram STT, phone-native</td></tr>
+                <tr><td><strong>Business Operations</strong></td><td>Q&A and FAQ only</td><td>Built-in appointment booking, order management, reservations, CRM, inventory</td></tr>
+                <tr><td><strong>Industry Templates</strong></td><td>Generic</td><td>Pre-built configurations for 9+ industries with auto-setup</td></tr>
+                <tr><td><strong>Context Continuity</strong></td><td>Siloed per channel</td><td>Unified conversation context across all channels</td></tr>
+                <tr><td><strong>Backend Services</strong></td><td>Requires custom integration</td><td>Platform services built in -- no external booking/ordering tools needed</td></tr>
+                <tr><td><strong>Setup Complexity</strong></td><td>Developer-heavy, weeks of integration</td><td>Console wizard or single API call (Dynamic Agent API)</td></tr>
+              </tbody>
+            </table>
+
+            <h3>The Wiil Differentiator Summary</h3>
+            <p>When asked "What makes Wiil different?" -- here is your answer in one sentence:</p>
+            <div className="lesson-callout lesson-callout--info">
+              <div className="lesson-callout-title">The One-Sentence Differentiator</div>
+              <p><strong>Wiil is the only platform that combines AI-powered communication across phone, web, and SMS with built-in business operations -- appointment booking, order management, reservations -- and an automated CRM, all deployable in minutes.</strong></p>
+            </div>
+            <p>Break this down for the prospect:</p>
             <ul>
-              <li><strong>True omnichannel</strong> — unified context across phone, web, and SMS</li>
-              <li><strong>Built-in business services</strong> — appointments, orders, reservations, CRM included</li>
-              <li><strong>Voice-first</strong> — phone channel with natural voice (most competitors are text-only)</li>
-              <li><strong>Industry-specific</strong> — pre-built templates for 9+ industries</li>
+              <li><strong>True omnichannel</strong> -- Not just web chat. Phone calls with natural voice are the primary channel. Most competitors cannot do voice at all, let alone with ElevenLabs-quality synthesis.</li>
+              <li><strong>Built-in business services</strong> -- Wiil does not just answer questions. It books appointments, takes orders, manages reservations, tracks inventory, and saves contacts to a CRM. Competitors require you to integrate separate booking tools, order systems, and CRMs.</li>
+              <li><strong>Voice-first architecture</strong> -- Wiil was built for phone conversations from day one. The voice pipeline (Deepgram STT, LLM processing, ElevenLabs TTS) is optimized for low-latency, natural-sounding phone interactions. Other platforms bolt on voice as an afterthought.</li>
+              <li><strong>Industry-specific auto-configuration</strong> -- Select your industry during setup and Wiil pre-configures the assistant with relevant role templates, capabilities, and service structures. A dental clinic gets appointment management; a restaurant gets menu ordering; a hotel gets reservations. No manual configuration needed.</li>
+              <li><strong>Platform services backend</strong> -- Appointments, orders, reservations, inventory, and customer management are all native Wiil services. The AI agent talks directly to these services during conversations. There is no middleware, no webhook chain, no third-party integration layer.</li>
             </ul>
           </>
         ),
@@ -1181,34 +1852,75 @@ const content = {
         title: 'Paysage concurrentiel',
         body: (
           <>
-            <h3>Wiil vs. IVR Traditionnel</h3>
+            <p>Comprendre le paysage concurrentiel est essentiel pour positionner Wiil efficacement. Vous rencontrerez trois categories principales de concurrents : les systemes IVR traditionnels, les services de reponse en direct et les autres plateformes d'IA. Chacun a des limitations fondamentales que Wiil resout.</p>
+
+            <h3>Wiil vs. systemes IVR traditionnels</h3>
+            <p>Les systemes de Reponse Vocale Interactive (IVR) sont les menus "Appuyez sur 1 pour les ventes, Appuyez sur 2 pour le support" que la plupart des gens connaissent. Ils sont le standard depuis des decennies, mais sont fondamentalement limites par leur architecture rigide basee sur des arbres de decision.</p>
             <table className="lesson-table">
-              <thead><tr><th>Fonctionnalité</th><th>IVR</th><th>Wiil</th></tr></thead>
+              <thead><tr><th>Dimension</th><th>IVR traditionnel</th><th>Wiil</th></tr></thead>
               <tbody>
-                <tr><td>Expérience</td><td>Menus « Appuyez sur 1... »</td><td>Conversation naturelle</td></tr>
-                <tr><td>Intelligence</td><td>Arborescence fixe</td><td>Compréhension IA</td></tr>
-                <tr><td>Actions</td><td>Routage d'appels uniquement</td><td>Réserver, commander, planifier</td></tr>
-                <tr><td>Langues</td><td>Messages pré-enregistrés</td><td>30+ langues, dynamique</td></tr>
+                <tr><td><strong>Experience utilisateur</strong></td><td>Menus "Appuyez sur 1...", navigation frustrante</td><td>Conversation naturelle -- l'appelant parle librement</td></tr>
+                <tr><td><strong>Intelligence</strong></td><td>Arbre de decision fixe, pas de comprehension</td><td>NLU alimentee par l'IA, comprend l'intention et le contexte</td></tr>
+                <tr><td><strong>Actions</strong></td><td>Router les appels vers les departements uniquement</td><td>Prendre des rdv, passer des commandes, gerer des reservations, capturer des prospects</td></tr>
+                <tr><td><strong>Langues</strong></td><td>Messages pre-enregistres par langue (couteux a ajouter)</td><td>30+ langues, detectees et changees dynamiquement</td></tr>
+                <tr><td><strong>Personnalisation</strong></td><td>Necessite un developpeur pour modifier l'arbre</td><td>L'utilisateur met a jour la base de connaissances dans la console</td></tr>
+                <tr><td><strong>Temps de mise en place</strong></td><td>Semaines a mois avec le fournisseur</td><td>Minutes via la console ou l'API Dynamic Agent</td></tr>
+                <tr><td><strong>Satisfaction client</strong></td><td>Faible -- les appelants abandonnent frequemment</td><td>Elevee -- naturel, rapide, resout les problemes au premier appel</td></tr>
               </tbody>
             </table>
-            <h3>Wiil vs. Services de réponse en direct</h3>
+            <div className="lesson-callout lesson-callout--info">
+              <div className="lesson-callout-title">Argument cle contre l'IVR</div>
+              <p>Quand un prospect dit "Nous avons deja un IVR", demandez-lui : "Combien d'appelants appuient sur 0 pour parler a un humain parce qu'ils ne peuvent pas naviguer dans le menu ? Combien raccrochent simplement ?" Les systemes IVR ont ete concus pour reduire la charge du centre d'appels, pas pour servir les clients. Wiil resout reellement les besoins des clients.</p>
+            </div>
+
+            <h3>Wiil vs. Services de reponse en direct</h3>
+            <p>Les services de reponse en direct emploient des operateurs humains pour repondre aux appels au nom des entreprises. Ils offrent une touche personnelle mais presentent des limitations severes en cout, scalabilite et capacite.</p>
             <table className="lesson-table">
-              <thead><tr><th>Fonctionnalité</th><th>Réponse en direct</th><th>Wiil</th></tr></thead>
+              <thead><tr><th>Dimension</th><th>Service de reponse en direct</th><th>Wiil</th></tr></thead>
               <tbody>
-                <tr><td>Disponibilité</td><td>Heures ouvrables</td><td>24/7/365</td></tr>
-                <tr><td>Capacité</td><td>1 appel à la fois</td><td>10 000+ simultanés</td></tr>
-                <tr><td>Coût</td><td>3-5K $/mois/agent</td><td>Fraction du coût</td></tr>
-                <tr><td>Cohérence</td><td>Varie selon la personne</td><td>100% cohérent</td></tr>
-                <tr><td>Transactions</td><td>Prise de messages uniquement</td><td>Réservation/commande complète</td></tr>
+                <tr><td><strong>Disponibilite</strong></td><td>Heures ouvrables uniquement (ou supplement couteux apres les heures)</td><td>24/7/365 -- sans exception</td></tr>
+                <tr><td><strong>Capacite</strong></td><td>1 appel a la fois par agent</td><td>10 000+ conversations simultanees</td></tr>
+                <tr><td><strong>Cout</strong></td><td>3 000-5 000 $/mois par agent</td><td>A partir de 29,99 $/mois</td></tr>
+                <tr><td><strong>Coherence</strong></td><td>Varie selon l'operateur -- humeur, connaissances, experience</td><td>100% coherent -- meme qualite a chaque fois</td></tr>
+                <tr><td><strong>Transactions</strong></td><td>Prise de messages et routage basique uniquement</td><td>Capacite transactionnelle complete -- reservation, commande, reservations</td></tr>
+                <tr><td><strong>Langues</strong></td><td>Typiquement 1-2 langues par operateur</td><td>30+ langues avec detection automatique</td></tr>
+                <tr><td><strong>Formation</strong></td><td>Semaines d'integration, supervision continue</td><td>Mises a jour de la base de connaissances en minutes</td></tr>
+                <tr><td><strong>Conges maladie/rotation</strong></td><td>Oui -- cree des lacunes de couverture</td><td>Jamais -- l'IA est toujours disponible</td></tr>
               </tbody>
             </table>
+            <div className="lesson-callout lesson-callout--tip">
+              <div className="lesson-callout-title">Gerer l'objection "les humains sont meilleurs"</div>
+              <p>Quand un prospect dit "Nous preferons le contact humain", soyez d'accord : "Vous avez raison -- le service personnel compte. Mais Wiil ne remplace pas votre equipe. Il gere les appels que votre equipe ne peut pas prendre : apres les heures, aux heures de pointe, les jours feries, quand tout le monde est occupe avec les clients en personne. Wiil garantit qu'aucun appel ne reste sans reponse, et il peut transferer a un humain a tout moment."</p>
+            </div>
+
             <h3>Wiil vs. Autres plateformes IA</h3>
-            <p>Les différenciateurs clés de Wiil :</p>
+            <p>Le marche des assistants IA croit rapidement, mais la plupart des concurrents entrent dans la categorie "chatbot" -- texte uniquement, axes sur les Q&R, sans operations commerciales reelles integrees. Voici comment Wiil se differencie :</p>
+            <table className="lesson-table">
+              <thead><tr><th>Capacite</th><th>Chatbot IA typique</th><th>Wiil</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Canaux</strong></td><td>Chat web uniquement (certains ajoutent le SMS)</td><td>Telephone + Web + SMS -- vrai omnicanal avec contexte unifie</td></tr>
+                <tr><td><strong>Voix</strong></td><td>Aucune ou TTS basique</td><td>Voix premium ElevenLabs, STT Deepgram, natif telephone</td></tr>
+                <tr><td><strong>Operations commerciales</strong></td><td>Q&R et FAQ uniquement</td><td>Prise de rdv, gestion des commandes, reservations, CRM, inventaire integres</td></tr>
+                <tr><td><strong>Modeles par secteur</strong></td><td>Generiques</td><td>Configurations pre-construites pour 9+ secteurs avec auto-configuration</td></tr>
+                <tr><td><strong>Continuite du contexte</strong></td><td>Cloisonne par canal</td><td>Contexte de conversation unifie sur tous les canaux</td></tr>
+                <tr><td><strong>Services backend</strong></td><td>Necessite une integration personnalisee</td><td>Services de plateforme integres -- pas d'outils externes necessaires</td></tr>
+                <tr><td><strong>Complexite de mise en place</strong></td><td>Necessitant des developpeurs, semaines d'integration</td><td>Assistant de la console ou un seul appel API (Dynamic Agent API)</td></tr>
+              </tbody>
+            </table>
+
+            <h3>Resume du differenciateur Wiil</h3>
+            <p>Quand on vous demande "Qu'est-ce qui rend Wiil different ?" -- voici votre reponse en une phrase :</p>
+            <div className="lesson-callout lesson-callout--info">
+              <div className="lesson-callout-title">Le differenciateur en une phrase</div>
+              <p><strong>Wiil est la seule plateforme qui combine la communication alimentee par l'IA sur telephone, web et SMS avec des operations commerciales integrees -- prise de rendez-vous, gestion des commandes, reservations -- et un CRM automatise, le tout deployable en quelques minutes.</strong></p>
+            </div>
+            <p>Decomposez cela pour le prospect :</p>
             <ul>
-              <li><strong>Vrai omnicanal</strong> — contexte unifié sur téléphone, web et SMS</li>
-              <li><strong>Services métier intégrés</strong> — rendez-vous, commandes, réservations, CRM inclus</li>
-              <li><strong>Voix d'abord</strong> — canal téléphonique avec voix naturelle</li>
-              <li><strong>Spécifique par secteur</strong> — modèles pré-construits pour 9+ secteurs</li>
+              <li><strong>Vrai omnicanal</strong> -- Pas seulement du chat web. Les appels telephoniques avec voix naturelle sont le canal principal. La plupart des concurrents ne peuvent pas faire de voix du tout, encore moins avec une synthese de qualite ElevenLabs.</li>
+              <li><strong>Services commerciaux integres</strong> -- Wiil ne se contente pas de repondre aux questions. Il prend des rendez-vous, passe des commandes, gere des reservations, suit l'inventaire et sauvegarde les contacts dans un CRM. Les concurrents necessitent d'integrer des outils de reservation, systemes de commande et CRM separes.</li>
+              <li><strong>Architecture voix d'abord</strong> -- Wiil a ete construit pour les conversations telephoniques des le premier jour. Le pipeline vocal (STT Deepgram, traitement LLM, TTS ElevenLabs) est optimise pour des interactions telephoniques a faible latence et au son naturel. Les autres plateformes ajoutent la voix comme une reflexion apres coup.</li>
+              <li><strong>Auto-configuration par secteur</strong> -- Selectionnez votre secteur lors de la configuration et Wiil pre-configure l'assistant avec les modeles de role, capacites et structures de service pertinents. Une clinique dentaire obtient la gestion des rendez-vous ; un restaurant obtient la commande par menu ; un hotel obtient les reservations. Aucune configuration manuelle necessaire.</li>
+              <li><strong>Backend de services de plateforme</strong> -- Rendez-vous, commandes, reservations, inventaire et gestion des clients sont tous des services natifs de Wiil. L'agent IA communique directement avec ces services pendant les conversations. Il n'y a pas de middleware, pas de chaine de webhooks, pas de couche d'integration tierce.</li>
             </ul>
           </>
         ),
@@ -1219,25 +1931,103 @@ const content = {
         title: 'Closing the Deal',
         body: (
           <>
-            <h3>The Wiil Sales Process</h3>
-            <ol>
-              <li><strong>Discovery</strong> — understand their pain points, call volume, current solution</li>
-              <li><strong>Live Demo</strong> — show (don't tell) with a real phone call to a Wiil assistant</li>
-              <li><strong>ROI Calculation</strong> — quantify their specific lost revenue from missed calls</li>
-              <li><strong>Free Trial</strong> — offer the free tier so they can experience it firsthand</li>
-              <li><strong>Onboarding</strong> — help them set up their assistant and go live</li>
-            </ol>
-            <h3>Free Trial Strategy</h3>
-            <p>The free trial is your most powerful closing tool. Once a business experiences Wiil answering their calls for a week, they rarely go back. Key steps:</p>
+            <p>Closing a Wiil deal is not about high-pressure sales tactics. It is about guiding the prospect through a structured process where they discover the value themselves. The entire sales cycle is designed so that by the time you ask for the sale, the answer is already obvious.</p>
+
+            <h3>The 5-Step Wiil Sales Process</h3>
+            <table className="lesson-table">
+              <thead><tr><th>Step</th><th>Goal</th><th>Duration</th><th>Key Action</th></tr></thead>
+              <tbody>
+                <tr><td><strong>1. Discovery</strong></td><td>Understand the prospect's pain</td><td>15-20 min</td><td>Ask the right questions, listen</td></tr>
+                <tr><td><strong>2. Live Demo</strong></td><td>Create the "wow" moment</td><td>15 min</td><td>Prospect calls a Wiil assistant live</td></tr>
+                <tr><td><strong>3. ROI Calculation</strong></td><td>Quantify the value</td><td>5-10 min</td><td>Calculate missed revenue vs Wiil cost</td></tr>
+                <tr><td><strong>4. Free Trial</strong></td><td>Remove risk, prove value</td><td>5-7 days</td><td>Set up their real assistant, let them use it</td></tr>
+                <tr><td><strong>5. Onboarding</strong></td><td>Convert trial to paying customer</td><td>30 min</td><td>Review data, recommend plan, upgrade</td></tr>
+              </tbody>
+            </table>
+
+            <h3>Step 1: Discovery Questions</h3>
+            <p>The discovery call is where you earn the right to demo. Ask these questions to understand the prospect's situation and identify pain points:</p>
             <ul>
-              <li>Help them configure their assistant with their specific services</li>
-              <li>Set up their phone number or web widget</li>
-              <li>Check in after 2-3 days to review conversations and value delivered</li>
-              <li>Present upgrade options based on their actual usage data</li>
+              <li><strong>Call volume:</strong> "How many inbound calls does your business receive per day/week?"</li>
+              <li><strong>Missed calls:</strong> "What percentage of those calls go unanswered or to voicemail?"</li>
+              <li><strong>Peak hours:</strong> "When are your busiest times? Do you have enough staff to handle calls during those peaks?"</li>
+              <li><strong>Current solution:</strong> "How do you currently handle incoming calls? Receptionist? Voicemail? Answering service?"</li>
+              <li><strong>Pain points:</strong> "What is the biggest frustration with your current phone/communication setup?"</li>
+              <li><strong>After hours:</strong> "What happens when a customer calls after your business closes?"</li>
+              <li><strong>Cost awareness:</strong> "Have you calculated how much a missed call costs your business?"</li>
+              <li><strong>Multilingual needs:</strong> "Do you receive calls from customers who speak different languages?"</li>
             </ul>
+            <div className="lesson-callout lesson-callout--info">
+              <div className="lesson-callout-title">Listen for trigger phrases</div>
+              <p>When a prospect says any of these, they are telling you they need Wiil: "We miss a lot of calls," "We can't afford a full-time receptionist," "Our voicemail is always full," "We lose customers to competitors who answer faster," "We need someone who speaks [language]," "We're closed on weekends but customers still call."</p>
+            </div>
+
+            <h3>Step 2: Demo Strategy</h3>
+            <p>The live demo is covered in detail in Module 6, Lesson 3. The key points for closing purposes:</p>
+            <ul>
+              <li><strong>Configure for their industry</strong> -- do not show a generic demo. Set up a Wiil assistant that matches their exact business type.</li>
+              <li><strong>Live call demonstration</strong> -- have the prospect call the Wiil number themselves. Let them experience the AI as a customer would.</li>
+              <li><strong>Show the console results</strong> -- after the call, open the console and show the transcript, captured contact info, and any booked appointments or orders. This proves the AI actually does what you claimed.</li>
+            </ul>
+
+            <h3>Step 3: ROI Calculation</h3>
+            <p>Use the numbers from the discovery call to build a custom ROI case. Write it down or share it on screen:</p>
+            <ul>
+              <li>Missed calls per day: [their number]</li>
+              <li>Average transaction value: [their number]</li>
+              <li>Daily lost revenue: missed calls x transaction value</li>
+              <li>Monthly lost revenue: daily x business days</li>
+              <li>Wiil cost: $29.99 - $299/month depending on volume</li>
+              <li>ROI: monthly lost revenue / Wiil cost = Xx return</li>
+            </ul>
+
+            <h3>Step 4: Free Trial Setup</h3>
+            <p>The Free plan includes 10 voice minutes -- enough for 5-8 real conversations. Use these steps to maximize trial success:</p>
+            <ol>
+              <li><strong>Help them configure their specific services</strong> -- set up appointment types, menu items, or whatever matches their business</li>
+              <li><strong>Add their knowledge base</strong> -- scrape their website URL, upload their FAQ document, or enter key information manually</li>
+              <li><strong>Set up their phone number or web widget</strong> -- make sure they have a working channel from day one</li>
+              <li><strong>Check in after 2-3 days</strong> -- review conversations in the console together. Show them the data: calls handled, contacts captured, appointments booked</li>
+            </ol>
+
+            <h3>Step 5: The Onboarding Flow</h3>
+            <p>When a business signs up for Wiil, they go through a structured onboarding process. Understanding this helps you guide prospects smoothly:</p>
+            <p><strong>7-step account setup:</strong></p>
+            <ol>
+              <li><strong>Workspace Type</strong> -- individual or team workspace</li>
+              <li><strong>Industry</strong> -- selects from 9+ industry categories (auto-configures templates)</li>
+              <li><strong>Business Info</strong> -- company name, website, description</li>
+              <li><strong>Address</strong> -- business location for local phone number provisioning</li>
+              <li><strong>Communication Preferences</strong> -- preferred channels and notification settings</li>
+              <li><strong>Operating Hours</strong> -- business hours for the AI to reference</li>
+              <li><strong>Platform Services</strong> -- which services to enable (appointments, orders, reservations, etc.)</li>
+            </ol>
+            <p><strong>7-step assistant configuration:</strong></p>
+            <ol>
+              <li><strong>Assistant Type</strong> -- Phone Assistant, Web Assistant, or both</li>
+              <li><strong>Voice & Language</strong> -- select ElevenLabs voice, primary language, additional languages</li>
+              <li><strong>Role Template</strong> -- CUSTOMER_SUPPORT_GENERAL, SALES_REPRESENTATIVE, etc.</li>
+              <li><strong>Capabilities</strong> -- which business services the assistant can perform</li>
+              <li><strong>Knowledge Base</strong> -- add text, URLs, or documents</li>
+              <li><strong>Channel Config</strong> -- phone number selection, web widget customization</li>
+              <li><strong>Testing</strong> -- make a test call or chat to verify everything works</li>
+            </ol>
+
+            <h3>Post-Trial Conversion</h3>
+            <p>After the trial period, schedule a review call with the prospect. In this call:</p>
+            <ul>
+              <li><strong>Review actual usage data</strong> -- "Your Wiil assistant handled 12 calls in the past 5 days. Here are the transcripts."</li>
+              <li><strong>Show recovered revenue</strong> -- "Of those 12 calls, 8 were after hours. At your average transaction value, that's $X in revenue you would have lost."</li>
+              <li><strong>Present the upgrade path</strong> -- "Based on your volume, the Basic plan at $29.99/month would give you 316 minutes -- more than enough for your current needs, with room to grow."</li>
+            </ul>
+
+            <h3>Closing Line Templates</h3>
             <div className="lesson-callout lesson-callout--tip">
-              <div className="lesson-callout-title">Closing Line</div>
-              <p>"Based on what we've seen this week, Wiil handled X calls that would have gone unanswered. At your average appointment value, that's $Y in recovered revenue. The Professional plan would cost you less than one day's worth of those recovered appointments."</p>
+              <div className="lesson-callout-title">Proven closing lines</div>
+              <p><strong>For ROI-focused prospects:</strong> "Based on this week's data, Wiil handled X calls that would have gone unanswered. At your average appointment value, that's $Y in recovered revenue. The Professional plan costs less than one day's worth of those recovered appointments."</p>
+              <p><strong>For risk-averse prospects:</strong> "There's no contract, no commitment, and you can cancel anytime. But based on what we've seen, I don't think you'll want to."</p>
+              <p><strong>For busy prospects:</strong> "Everything you just saw can be live for your business within 24 hours. Shall we get it set up right now?"</p>
+              <p><strong>For competitive situations:</strong> "You mentioned you're also looking at [competitor]. The difference is simple -- Wiil doesn't just answer questions, it books appointments and takes orders. Can [competitor] do that?"</p>
             </div>
           </>
         ),
@@ -1246,25 +2036,103 @@ const content = {
         title: 'Conclure la vente',
         body: (
           <>
-            <h3>Le processus de vente Wiil</h3>
-            <ol>
-              <li><strong>Découverte</strong> — comprendre leurs points de douleur, volume d'appels, solution actuelle</li>
-              <li><strong>Démo en direct</strong> — montrer (ne pas dire) avec un vrai appel à un assistant Wiil</li>
-              <li><strong>Calcul du ROI</strong> — quantifier leur revenu perdu spécifique des appels manqués</li>
-              <li><strong>Essai gratuit</strong> — offrir le niveau gratuit pour qu'ils puissent l'expérimenter</li>
-              <li><strong>Onboarding</strong> — les aider à configurer leur assistant et à démarrer</li>
-            </ol>
-            <h3>Stratégie d'essai gratuit</h3>
-            <p>L'essai gratuit est votre outil de closing le plus puissant. Une fois qu'une entreprise expérimente Wiil répondant à leurs appels pendant une semaine, elle revient rarement en arrière.</p>
+            <p>Conclure une vente Wiil ne repose pas sur des tactiques de pression. Il s'agit de guider le prospect a travers un processus structure ou il decouvre la valeur par lui-meme. Le cycle de vente entier est concu pour que lorsque vous demandez la vente, la reponse soit deja evidente.</p>
+
+            <h3>Le processus de vente Wiil en 5 etapes</h3>
+            <table className="lesson-table">
+              <thead><tr><th>Etape</th><th>Objectif</th><th>Duree</th><th>Action cle</th></tr></thead>
+              <tbody>
+                <tr><td><strong>1. Decouverte</strong></td><td>Comprendre la douleur du prospect</td><td>15-20 min</td><td>Poser les bonnes questions, ecouter</td></tr>
+                <tr><td><strong>2. Demo en direct</strong></td><td>Creer le moment "wow"</td><td>15 min</td><td>Le prospect appelle un assistant Wiil en direct</td></tr>
+                <tr><td><strong>3. Calcul du ROI</strong></td><td>Quantifier la valeur</td><td>5-10 min</td><td>Calculer les revenus manques vs cout Wiil</td></tr>
+                <tr><td><strong>4. Essai gratuit</strong></td><td>Eliminer le risque, prouver la valeur</td><td>5-7 jours</td><td>Configurer leur vrai assistant, les laisser l'utiliser</td></tr>
+                <tr><td><strong>5. Onboarding</strong></td><td>Convertir l'essai en client payant</td><td>30 min</td><td>Revoir les donnees, recommander un plan, mettre a niveau</td></tr>
+              </tbody>
+            </table>
+
+            <h3>Etape 1 : Questions de decouverte</h3>
+            <p>L'appel de decouverte est le moment ou vous gagnez le droit de faire une demo. Posez ces questions pour comprendre la situation du prospect et identifier les points de douleur :</p>
             <ul>
-              <li>Aidez-les à configurer leur assistant avec leurs services spécifiques</li>
-              <li>Mettez en place leur numéro de téléphone ou widget web</li>
-              <li>Faites un suivi après 2-3 jours pour revoir les conversations et la valeur apportée</li>
-              <li>Présentez les options de mise à niveau basées sur leurs données d'utilisation réelles</li>
+              <li><strong>Volume d'appels :</strong> "Combien d'appels entrants votre entreprise recoit-elle par jour/semaine ?"</li>
+              <li><strong>Appels manques :</strong> "Quel pourcentage de ces appels restent sans reponse ou vont sur la messagerie ?"</li>
+              <li><strong>Heures de pointe :</strong> "Quels sont vos moments les plus charges ? Avez-vous assez de personnel pour gerer les appels pendant ces pics ?"</li>
+              <li><strong>Solution actuelle :</strong> "Comment gerez-vous actuellement les appels entrants ? Receptionniste ? Messagerie ? Service de reponse ?"</li>
+              <li><strong>Points de douleur :</strong> "Quelle est la plus grande frustration avec votre configuration telephonique actuelle ?"</li>
+              <li><strong>Apres les heures :</strong> "Que se passe-t-il quand un client appelle apres la fermeture ?"</li>
+              <li><strong>Conscience du cout :</strong> "Avez-vous calcule combien un appel manque coute a votre entreprise ?"</li>
+              <li><strong>Besoins multilingues :</strong> "Recevez-vous des appels de clients parlant differentes langues ?"</li>
             </ul>
+            <div className="lesson-callout lesson-callout--info">
+              <div className="lesson-callout-title">Ecoutez les phrases declencheuses</div>
+              <p>Quand un prospect dit l'une de ces phrases, il vous dit qu'il a besoin de Wiil : "Nous manquons beaucoup d'appels", "Nous ne pouvons pas nous permettre un receptionniste a temps plein", "Notre messagerie est toujours pleine", "Nous perdons des clients face aux concurrents qui repondent plus vite", "Nous avons besoin de quelqu'un parlant [langue]", "Nous sommes fermes le week-end mais les clients appellent quand meme."</p>
+            </div>
+
+            <h3>Etape 2 : Strategie de demo</h3>
+            <p>La demo en direct est couverte en detail dans le Module 6, Lecon 3. Les points cles pour la conclusion :</p>
+            <ul>
+              <li><strong>Configurer pour leur secteur</strong> -- ne montrez pas une demo generique. Configurez un assistant Wiil qui correspond exactement a leur type d'entreprise.</li>
+              <li><strong>Demonstration d'appel en direct</strong> -- faites appeler le numero Wiil par le prospect lui-meme. Laissez-le vivre l'experience de l'IA comme le ferait un client.</li>
+              <li><strong>Montrer les resultats dans la console</strong> -- apres l'appel, ouvrez la console et montrez la transcription, les coordonnees capturees et tout rendez-vous ou commande reserve. Cela prouve que l'IA fait reellement ce que vous avez affirme.</li>
+            </ul>
+
+            <h3>Etape 3 : Calcul du ROI</h3>
+            <p>Utilisez les chiffres de l'appel de decouverte pour construire un cas ROI personnalise. Ecrivez-le ou partagez-le a l'ecran :</p>
+            <ul>
+              <li>Appels manques par jour : [leur chiffre]</li>
+              <li>Valeur moyenne de transaction : [leur chiffre]</li>
+              <li>Revenus perdus par jour : appels manques x valeur de transaction</li>
+              <li>Revenus perdus par mois : quotidien x jours ouvrables</li>
+              <li>Cout Wiil : 29,99 - 299 $/mois selon le volume</li>
+              <li>ROI : revenus perdus mensuels / cout Wiil = Xx de retour</li>
+            </ul>
+
+            <h3>Etape 4 : Configuration de l'essai gratuit</h3>
+            <p>Le plan Gratuit inclut 10 minutes vocales -- suffisant pour 5 a 8 vraies conversations. Suivez ces etapes pour maximiser le succes de l'essai :</p>
+            <ol>
+              <li><strong>Aidez-les a configurer leurs services specifiques</strong> -- configurez les types de rendez-vous, les elements de menu, ou tout ce qui correspond a leur activite</li>
+              <li><strong>Ajoutez leur base de connaissances</strong> -- scrapez l'URL de leur site web, telechargez leur document FAQ, ou entrez les informations cles manuellement</li>
+              <li><strong>Configurez leur numero de telephone ou widget web</strong> -- assurez-vous qu'ils ont un canal fonctionnel des le premier jour</li>
+              <li><strong>Faites un suivi apres 2-3 jours</strong> -- examinez les conversations dans la console ensemble. Montrez-leur les donnees : appels geres, contacts captures, rendez-vous reserves</li>
+            </ol>
+
+            <h3>Etape 5 : Le flux d'onboarding</h3>
+            <p>Quand une entreprise s'inscrit sur Wiil, elle passe par un processus d'onboarding structure. Comprendre cela vous aide a guider les prospects en douceur :</p>
+            <p><strong>Configuration de compte en 7 etapes :</strong></p>
+            <ol>
+              <li><strong>Type d'espace de travail</strong> -- espace individuel ou equipe</li>
+              <li><strong>Secteur d'activite</strong> -- selectionne parmi 9+ categories (auto-configure les modeles)</li>
+              <li><strong>Informations entreprise</strong> -- nom, site web, description</li>
+              <li><strong>Adresse</strong> -- emplacement pour le provisionnement du numero local</li>
+              <li><strong>Preferences de communication</strong> -- canaux preferes et parametres de notification</li>
+              <li><strong>Heures d'ouverture</strong> -- horaires pour que l'IA puisse les referencer</li>
+              <li><strong>Services de la plateforme</strong> -- quels services activer (rdv, commandes, reservations, etc.)</li>
+            </ol>
+            <p><strong>Configuration de l'assistant en 7 etapes :</strong></p>
+            <ol>
+              <li><strong>Type d'assistant</strong> -- Assistant telephonique, Assistant web, ou les deux</li>
+              <li><strong>Voix et langue</strong> -- selectionner la voix ElevenLabs, langue principale, langues supplementaires</li>
+              <li><strong>Modele de role</strong> -- CUSTOMER_SUPPORT_GENERAL, SALES_REPRESENTATIVE, etc.</li>
+              <li><strong>Capacites</strong> -- quels services l'assistant peut effectuer</li>
+              <li><strong>Base de connaissances</strong> -- ajouter du texte, des URLs ou des documents</li>
+              <li><strong>Configuration du canal</strong> -- selection du numero, personnalisation du widget web</li>
+              <li><strong>Tests</strong> -- passer un appel test ou un chat pour verifier que tout fonctionne</li>
+            </ol>
+
+            <h3>Conversion post-essai</h3>
+            <p>Apres la periode d'essai, planifiez un appel de revue avec le prospect. Lors de cet appel :</p>
+            <ul>
+              <li><strong>Revoir les donnees d'utilisation reelles</strong> -- "Votre assistant Wiil a gere 12 appels au cours des 5 derniers jours. Voici les transcriptions."</li>
+              <li><strong>Montrer les revenus recuperes</strong> -- "Sur ces 12 appels, 8 etaient apres les heures. A votre valeur de transaction moyenne, c'est X $ de revenus que vous auriez perdus."</li>
+              <li><strong>Presenter le chemin de mise a niveau</strong> -- "D'apres votre volume, le plan Basique a 29,99 $/mois vous donnerait 316 minutes -- plus que suffisant pour vos besoins actuels, avec de la marge pour grandir."</li>
+            </ul>
+
+            <h3>Modeles de phrases de conclusion</h3>
             <div className="lesson-callout lesson-callout--tip">
-              <div className="lesson-callout-title">Phrase de closing</div>
-              <p>"D'après ce que nous avons vu cette semaine, Wiil a géré X appels qui seraient restés sans réponse. À la valeur moyenne de vos rendez-vous, c'est Y $ de revenus récupérés. Le plan Professionnel vous coûterait moins qu'une journée de ces rendez-vous récupérés."</p>
+              <div className="lesson-callout-title">Phrases de closing eprouvees</div>
+              <p><strong>Pour les prospects axes sur le ROI :</strong> "D'apres les donnees de cette semaine, Wiil a gere X appels qui seraient restes sans reponse. A la valeur moyenne de vos rendez-vous, c'est Y $ de revenus recuperes. Le plan Professionnel coute moins qu'une journee de ces rendez-vous recuperes."</p>
+              <p><strong>Pour les prospects prudents :</strong> "Il n'y a pas de contrat, pas d'engagement, et vous pouvez annuler a tout moment. Mais d'apres ce que nous avons vu, je ne pense pas que vous le voudrez."</p>
+              <p><strong>Pour les prospects presses :</strong> "Tout ce que vous venez de voir peut etre en production pour votre entreprise sous 24 heures. On le met en place maintenant ?"</p>
+              <p><strong>Pour les situations concurrentielles :</strong> "Vous avez mentionne que vous regardez aussi [concurrent]. La difference est simple -- Wiil ne se contente pas de repondre aux questions, il prend des rendez-vous et passe des commandes. Est-ce que [concurrent] peut faire cela ?"</p>
             </div>
           </>
         ),
@@ -1279,26 +2147,72 @@ const content = {
         title: 'Architecture at a Glance',
         body: (
           <>
-            <p>You don't need to be a developer to sell Wiil, but understanding the architecture at a high level helps you answer technical questions with confidence.</p>
-            <h3>Infrastructure</h3>
+            <p>You don't need to be a developer to sell Wiil, but understanding the architecture helps you answer technical questions with confidence and handle objections from IT teams.</p>
+
+            <h3>Infrastructure Stack</h3>
+            <table className="lesson-table">
+              <thead><tr><th>Layer</th><th>Technology</th><th>Purpose</th></tr></thead>
+              <tbody>
+                <tr><td>Cloud</td><td>Google Cloud Platform (GCP)</td><td>Enterprise-grade hosting, global availability, SOC 2 compliance</td></tr>
+                <tr><td>Compute</td><td>Cloud Run (containers)</td><td>Auto-scaling microservices, pay-per-use, zero cold starts</td></tr>
+                <tr><td>Database</td><td>Cloud SQL (PostgreSQL)</td><td>Structured data: appointments, orders, contacts, configurations</td></tr>
+                <tr><td>Messaging</td><td>Pub/Sub</td><td>Event-driven communication between microservices</td></tr>
+                <tr><td>Storage</td><td>Cloud Storage</td><td>Call recordings, knowledge base documents, media files</td></tr>
+                <tr><td>Functions</td><td>Cloud Functions</td><td>Webhooks, notifications, background processing</td></tr>
+                <tr><td>Telephony</td><td>Twilio</td><td>Phone number provisioning, SIP trunking, SMS delivery</td></tr>
+                <tr><td>STT</td><td>Deepgram (nova-2)</td><td>Real-time speech recognition, 30+ languages</td></tr>
+                <tr><td>TTS</td><td>ElevenLabs (turbo_v2)</td><td>Natural-sounding voice synthesis</td></tr>
+                <tr><td>LLM</td><td>OpenAI / Anthropic / Google</td><td>Conversation intelligence, decision-making</td></tr>
+                <tr><td>Real-time</td><td>WebRTC + WebSocket</td><td>Browser voice calls and streaming text</td></tr>
+              </tbody>
+            </table>
+
+            <h3>The 14 Microservices</h3>
+            <p>Wiil runs as 14 independent microservices. Each handles a specific domain and can scale independently. The key ones to know:</p>
             <ul>
-              <li><strong>Cloud:</strong> Google Cloud Platform (GCP) — enterprise-grade reliability</li>
-              <li><strong>Architecture:</strong> Microservices — each component scales independently</li>
-              <li><strong>Voice AI:</strong> ElevenLabs for text-to-speech, Deepgram for speech-to-text</li>
-              <li><strong>LLMs:</strong> Best-in-class models from OpenAI, Anthropic, and Google</li>
+              <li><strong>Gateway Service</strong> — API routing, authentication, rate limiting</li>
+              <li><strong>Conversation Service</strong> — manages active conversations across all channels</li>
+              <li><strong>Agent Service</strong> — AI agent logic, LLM orchestration, tool calling</li>
+              <li><strong>Voice Service</strong> — STT/TTS pipeline management, audio streaming</li>
+              <li><strong>Channel Service</strong> — phone, web, SMS channel provisioning and routing</li>
+              <li><strong>Appointment Service</strong> — booking, scheduling, calendar sync</li>
+              <li><strong>Order Service</strong> — product orders and menu orders</li>
+              <li><strong>Reservation Service</strong> — table/room/resource reservations</li>
+              <li><strong>Contact Service</strong> — CRM, lead capture, customer profiles</li>
+              <li><strong>Notification Service</strong> — SMS/email reminders and confirmations</li>
+              <li><strong>Knowledge Service</strong> — FAQ storage, document embedding, RAG retrieval</li>
             </ul>
-            <h3>Three Integration Points</h3>
+
+            <h3>Three Conceptual Layers</h3>
+            <p>When explaining Wiil's architecture to technical buyers, frame it as three layers:</p>
             <ol>
-              <li><strong>Conversations</strong> — connecting AI agents to customers across channels</li>
-              <li><strong>Instructions</strong> — defining how the AI behaves, what it knows, and its guardrails</li>
-              <li><strong>Transactions</strong> — business outcomes (appointments, orders, reservations)</li>
+              <li><strong>Conversations Layer</strong> — how AI agents connect to customers (channels, voice pipeline, WebSocket/WebRTC)</li>
+              <li><strong>Instructions Layer</strong> — how the AI is configured (role templates, guardrails, knowledge bases, system prompts)</li>
+              <li><strong>Transactions Layer</strong> — what business outcomes the AI produces (appointments, orders, reservations, contacts)</li>
             </ol>
-            <h3>Voice Processing Pipeline</h3>
-            <p>For phone calls: <strong>Customer speaks → STT (Deepgram) → AI Agent (LLM) → TTS (ElevenLabs) → Customer hears response</strong></p>
-            <p>This entire pipeline executes in under 1 second, creating a natural conversation flow.</p>
+
+            <h3>Deployment Configuration Chain</h3>
+            <p>Understanding how Wiil's configuration objects link together is critical. Here is the dependency chain:</p>
+            <p><strong>Project → Instruction Config → Agent Config → Channel → Deployment Config</strong></p>
+            <table className="lesson-table">
+              <thead><tr><th>Object</th><th>Contains</th><th>Depends On</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Project</strong></td><td>Top-level container for a business</td><td>Organization</td></tr>
+                <tr><td><strong>Instruction Config</strong></td><td>System prompt, role, guardrails, greeting, knowledge sources</td><td>Project</td></tr>
+                <tr><td><strong>Agent Config</strong></td><td>LLM model selection, voice settings, language, links to instructions</td><td>Instruction Config</td></tr>
+                <tr><td><strong>Channel</strong></td><td>Phone number, web URL, or SMS number</td><td>Project</td></tr>
+                <tr><td><strong>Deployment Config</strong></td><td>Links Agent Config + Channel, enables/disables services</td><td>Agent Config + Channel</td></tr>
+              </tbody>
+            </table>
+
             <div className="lesson-callout lesson-callout--info">
-              <div className="lesson-callout-title">For Technical Buyers</div>
-              <p>Wiil offers a full REST API, JavaScript SDK (wiil-js), and webhook integrations. Enterprise clients can integrate Wiil deeply into their existing tech stack.</p>
+              <div className="lesson-callout-title">Security & Compliance</div>
+              <p>Wiil uses API key authentication via the <strong>X-WIIL-API-Key</strong> header. Keys are organization-scoped and revocable. All data is encrypted in transit (TLS 1.3) and at rest. Call recordings are stored in region-specific GCP buckets. The platform supports GDPR data deletion requests.</p>
+            </div>
+
+            <div className="lesson-callout lesson-callout--tip">
+              <div className="lesson-callout-title">For Non-Technical Conversations</div>
+              <p>When talking to business owners (not IT teams), skip the microservices detail. Simply say: "Wiil runs on Google Cloud, uses the same AI technology as top tech companies, and your data is fully encrypted and secure."</p>
             </div>
           </>
         ),
@@ -1307,26 +2221,58 @@ const content = {
         title: 'Architecture en un coup d\'oeil',
         body: (
           <>
-            <p>Vous n'avez pas besoin d'être développeur pour vendre Wiil, mais comprendre l'architecture à haut niveau vous aide à répondre aux questions techniques avec confiance.</p>
-            <h3>Infrastructure</h3>
+            <p>Vous n'avez pas besoin d'etre developpeur pour vendre Wiil, mais comprendre l'architecture vous aide a repondre aux questions techniques avec confiance.</p>
+
+            <h3>Stack d'infrastructure</h3>
+            <table className="lesson-table">
+              <thead><tr><th>Couche</th><th>Technologie</th><th>Fonction</th></tr></thead>
+              <tbody>
+                <tr><td>Cloud</td><td>Google Cloud Platform (GCP)</td><td>Hebergement entreprise, disponibilite mondiale</td></tr>
+                <tr><td>Calcul</td><td>Cloud Run (conteneurs)</td><td>Microservices auto-scalables, paiement a l'usage</td></tr>
+                <tr><td>Base de donnees</td><td>Cloud SQL (PostgreSQL)</td><td>Donnees structurees : RDV, commandes, contacts, configs</td></tr>
+                <tr><td>Messagerie</td><td>Pub/Sub</td><td>Communication evenementielle entre microservices</td></tr>
+                <tr><td>Stockage</td><td>Cloud Storage</td><td>Enregistrements d'appels, documents, fichiers medias</td></tr>
+                <tr><td>Telephonie</td><td>Twilio</td><td>Provisionnement de numeros, SIP trunking, livraison SMS</td></tr>
+                <tr><td>STT</td><td>Deepgram (nova-2)</td><td>Reconnaissance vocale temps reel, 30+ langues</td></tr>
+                <tr><td>TTS</td><td>ElevenLabs (turbo_v2)</td><td>Synthese vocale naturelle</td></tr>
+                <tr><td>LLM</td><td>OpenAI / Anthropic / Google</td><td>Intelligence conversationnelle, prise de decision</td></tr>
+                <tr><td>Temps reel</td><td>WebRTC + WebSocket</td><td>Appels vocaux navigateur et texte en streaming</td></tr>
+              </tbody>
+            </table>
+
+            <h3>Les 14 microservices</h3>
+            <p>Wiil fonctionne comme 14 microservices independants. Les principaux a connaitre :</p>
             <ul>
-              <li><strong>Cloud :</strong> Google Cloud Platform (GCP) — fiabilité de niveau entreprise</li>
-              <li><strong>Architecture :</strong> Microservices — chaque composant évolue indépendamment</li>
-              <li><strong>Voix IA :</strong> ElevenLabs pour le text-to-speech, Deepgram pour le speech-to-text</li>
-              <li><strong>LLMs :</strong> Modèles de premier plan d'OpenAI, Anthropic et Google</li>
+              <li><strong>Gateway Service</strong> — routage API, authentification, limitation de debit</li>
+              <li><strong>Conversation Service</strong> — gere les conversations actives sur tous les canaux</li>
+              <li><strong>Agent Service</strong> — logique d'agent IA, orchestration LLM, appel d'outils</li>
+              <li><strong>Voice Service</strong> — gestion du pipeline STT/TTS, streaming audio</li>
+              <li><strong>Channel Service</strong> — provisionnement et routage des canaux</li>
+              <li><strong>Appointment / Order / Reservation / Contact Services</strong> — services metier</li>
+              <li><strong>Knowledge Service</strong> — stockage FAQ, embedding de documents, recherche RAG</li>
             </ul>
-            <h3>Trois points d'intégration</h3>
-            <ol>
-              <li><strong>Conversations</strong> — connecter les agents IA aux clients sur tous les canaux</li>
-              <li><strong>Instructions</strong> — définir comment l'IA se comporte et ce qu'elle sait</li>
-              <li><strong>Transactions</strong> — résultats métier (rendez-vous, commandes, réservations)</li>
-            </ol>
-            <h3>Pipeline de traitement vocal</h3>
-            <p>Pour les appels : <strong>Le client parle → STT (Deepgram) → Agent IA (LLM) → TTS (ElevenLabs) → Le client entend la réponse</strong></p>
-            <p>Ce pipeline s'exécute en moins d'une seconde, créant un flux de conversation naturel.</p>
+
+            <h3>Chaine de configuration de deploiement</h3>
+            <p><strong>Projet → Config d'instructions → Config d'agent → Canal → Config de deploiement</strong></p>
+            <table className="lesson-table">
+              <thead><tr><th>Objet</th><th>Contenu</th><th>Depend de</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Projet</strong></td><td>Conteneur de niveau superieur pour une entreprise</td><td>Organisation</td></tr>
+                <tr><td><strong>Config d'instructions</strong></td><td>Prompt systeme, role, garde-fous, accueil, sources de connaissances</td><td>Projet</td></tr>
+                <tr><td><strong>Config d'agent</strong></td><td>Selection du modele LLM, parametres vocaux, langue</td><td>Config d'instructions</td></tr>
+                <tr><td><strong>Canal</strong></td><td>Numero de telephone, URL web ou numero SMS</td><td>Projet</td></tr>
+                <tr><td><strong>Config de deploiement</strong></td><td>Lie Config d'agent + Canal, active/desactive les services</td><td>Config d'agent + Canal</td></tr>
+              </tbody>
+            </table>
+
             <div className="lesson-callout lesson-callout--info">
-              <div className="lesson-callout-title">Pour les acheteurs techniques</div>
-              <p>Wiil offre une API REST complète, un SDK JavaScript (wiil-js) et des intégrations webhook. Les clients Enterprise peuvent intégrer Wiil profondément dans leur stack technologique existante.</p>
+              <div className="lesson-callout-title">Securite et conformite</div>
+              <p>Wiil utilise l'authentification par cle API via l'en-tete <strong>X-WIIL-API-Key</strong>. Les cles sont liees a l'organisation et revocables. Toutes les donnees sont chiffrees en transit (TLS 1.3) et au repos. Les enregistrements d'appels sont stockes dans des buckets GCP par region.</p>
+            </div>
+
+            <div className="lesson-callout lesson-callout--tip">
+              <div className="lesson-callout-title">Pour les conversations non-techniques</div>
+              <p>Avec les proprietaires d'entreprise (pas les equipes IT), dites simplement : "Wiil tourne sur Google Cloud, utilise la meme technologie IA que les plus grandes entreprises tech, et vos donnees sont entierement chiffrees et securisees."</p>
             </div>
           </>
         ),
@@ -1401,30 +2347,61 @@ const content = {
         title: 'REST API & wiil-js SDK',
         body: (
           <>
-            <p>For technical buyers and developer audiences, Wiil offers a comprehensive REST API and a JavaScript/TypeScript SDK for programmatic control.</p>
-            <h3>REST API</h3>
-            <ul>
-              <li><strong>Base URL:</strong> https://api.wiil.io/v1</li>
-              <li><strong>Auth:</strong> API key via X-WIIL-API-Key header</li>
-              <li><strong>Format:</strong> JSON request/response</li>
-            </ul>
-            <h3>Dynamic Agent API (Key Selling Point)</h3>
-            <p>The Dynamic Agent API lets developers deploy a fully functional AI assistant with a <strong>single API call</strong>. Compare this to the traditional 7+ step setup:</p>
+            <p>Wiil provides a comprehensive REST API and a JavaScript/TypeScript SDK for programmatic control. Understanding the API is important for technical buyers and for explaining Wiil's integration capabilities.</p>
+
+            <h3>REST API Fundamentals</h3>
             <table className="lesson-table">
-              <thead><tr><th>Aspect</th><th>Dynamic Setup</th><th>Traditional</th></tr></thead>
+              <thead><tr><th>Property</th><th>Value</th></tr></thead>
               <tbody>
-                <tr><td>API Calls</td><td>1</td><td>7+</td></tr>
-                <tr><td>Config Linking</td><td>Automatic</td><td>Manual</td></tr>
-                <tr><td>Time to Deploy</td><td>Minutes</td><td>Hours</td></tr>
-                <tr><td>Best For</td><td>Rapid deployment</td><td>Fine-grained control</td></tr>
+                <tr><td>Base URL</td><td><strong>https://api.wiil.io/v1</strong></td></tr>
+                <tr><td>Authentication</td><td>API key via <strong>X-WIIL-API-Key</strong> header</td></tr>
+                <tr><td>Format</td><td>JSON request/response</td></tr>
+                <tr><td>Key Scope</td><td>Organization-level (one key per organization)</td></tr>
+                <tr><td>Key Management</td><td>Generated and revoked in Console → Settings → API Keys</td></tr>
               </tbody>
             </table>
+
+            <h3>Key API Resource Groups</h3>
+            <ul>
+              <li><strong>/projects</strong> — create and manage projects</li>
+              <li><strong>/instruction-configs</strong> — define AI behavior, role, guardrails</li>
+              <li><strong>/agent-configs</strong> — configure LLM model, voice, language</li>
+              <li><strong>/channels</strong> — provision phone numbers, web channels</li>
+              <li><strong>/deployment-configs</strong> — link agent + channel + services</li>
+              <li><strong>/conversations</strong> — retrieve transcripts, recordings, metadata</li>
+              <li><strong>/appointments</strong> — CRUD for appointment records</li>
+              <li><strong>/orders</strong> — product and menu order management</li>
+              <li><strong>/reservations</strong> — table/room/resource reservations</li>
+              <li><strong>/contacts</strong> — CRM contact profiles</li>
+              <li><strong>/products</strong> — product catalog management</li>
+              <li><strong>/inventory</strong> — stock level tracking</li>
+            </ul>
+
+            <h3>Dynamic Agent API vs Traditional Setup</h3>
+            <p>This is the key technical differentiator. The Dynamic Agent API deploys a complete AI assistant in <strong>a single API call</strong> vs 7+ sequential calls with the traditional approach:</p>
+            <table className="lesson-table">
+              <thead><tr><th>Aspect</th><th>Dynamic Agent API</th><th>Traditional Setup</th></tr></thead>
+              <tbody>
+                <tr><td>API Calls Required</td><td><strong>1</strong></td><td>7+ (project → instructions → agent → channel → deployment)</td></tr>
+                <tr><td>Config Linking</td><td>Automatic — system creates and links all objects</td><td>Manual — you must link each config ID</td></tr>
+                <tr><td>Time to Deploy</td><td>Seconds</td><td>Minutes to hours</td></tr>
+                <tr><td>Customization</td><td>Full — pass all settings in one payload</td><td>Full — configure each object individually</td></tr>
+                <tr><td>Best For</td><td>Rapid deployment, SaaS integrations, demos</td><td>Fine-grained control, complex multi-channel setups</td></tr>
+              </tbody>
+            </table>
+
             <h3>wiil-js SDK</h3>
-            <p>Install via npm: <strong>npm install wiil-js</strong></p>
-            <p>The SDK provides typed methods for all API operations, making integration straightforward for JavaScript/TypeScript developers.</p>
-            <div className="lesson-callout lesson-callout--info">
+            <p>The official JavaScript/TypeScript SDK wraps the REST API with typed methods:</p>
+            <ul>
+              <li><strong>Install:</strong> npm install wiil-js</li>
+              <li><strong>Initialization:</strong> Pass the API key to create a client instance</li>
+              <li><strong>TypeScript support:</strong> Full type definitions for all request/response objects</li>
+              <li><strong>All API endpoints</strong> are available as SDK methods</li>
+            </ul>
+
+            <div className="lesson-callout lesson-callout--tip">
               <div className="lesson-callout-title">For Sales Conversations</div>
-              <p>You don't need to know the API details — just know that Wiil can be integrated into any existing tech stack via API, and the SDK makes it easy for developers.</p>
+              <p>When a prospect's CTO asks about integration, say: "Wiil has a full REST API and JavaScript SDK. Your developers can deploy an AI assistant with a single API call using our Dynamic Agent endpoint. We also support webhooks for real-time event notifications — so when a customer books an appointment through Wiil, your system knows instantly."</p>
             </div>
           </>
         ),
@@ -1433,30 +2410,54 @@ const content = {
         title: 'API REST & SDK wiil-js',
         body: (
           <>
-            <p>Pour les acheteurs techniques, Wiil offre une API REST complète et un SDK JavaScript/TypeScript pour le contrôle programmatique.</p>
-            <h3>API REST</h3>
-            <ul>
-              <li><strong>URL de base :</strong> https://api.wiil.io/v1</li>
-              <li><strong>Auth :</strong> Clé API via l'en-tête X-WIIL-API-Key</li>
-              <li><strong>Format :</strong> Requête/réponse JSON</li>
-            </ul>
-            <h3>API Dynamic Agent (Argument de vente clé)</h3>
-            <p>L'API Dynamic Agent permet de déployer un assistant IA fonctionnel avec <strong>un seul appel API</strong>. Comparez avec la configuration traditionnelle en 7+ étapes :</p>
+            <p>Wiil fournit une API REST complete et un SDK JavaScript/TypeScript pour le controle programmatique. Comprendre l'API est important pour les acheteurs techniques.</p>
+
+            <h3>Fondamentaux de l'API REST</h3>
             <table className="lesson-table">
-              <thead><tr><th>Aspect</th><th>Configuration dynamique</th><th>Traditionnelle</th></tr></thead>
+              <thead><tr><th>Propriete</th><th>Valeur</th></tr></thead>
               <tbody>
-                <tr><td>Appels API</td><td>1</td><td>7+</td></tr>
-                <tr><td>Liaison config</td><td>Automatique</td><td>Manuelle</td></tr>
-                <tr><td>Temps de déploiement</td><td>Minutes</td><td>Heures</td></tr>
-                <tr><td>Idéal pour</td><td>Déploiement rapide</td><td>Contrôle précis</td></tr>
+                <tr><td>URL de base</td><td><strong>https://api.wiil.io/v1</strong></td></tr>
+                <tr><td>Authentification</td><td>Cle API via en-tete <strong>X-WIIL-API-Key</strong></td></tr>
+                <tr><td>Format</td><td>Requete/reponse JSON</td></tr>
+                <tr><td>Portee de la cle</td><td>Niveau organisation (une cle par organisation)</td></tr>
+                <tr><td>Gestion des cles</td><td>Generees et revoquees dans Console → Parametres → Cles API</td></tr>
               </tbody>
             </table>
+
+            <h3>Groupes de ressources API principaux</h3>
+            <ul>
+              <li><strong>/projects</strong> — creer et gerer des projets</li>
+              <li><strong>/instruction-configs</strong> — definir le comportement IA, role, garde-fous</li>
+              <li><strong>/agent-configs</strong> — configurer le modele LLM, la voix, la langue</li>
+              <li><strong>/channels</strong> — provisionner des numeros de telephone, canaux web</li>
+              <li><strong>/deployment-configs</strong> — lier agent + canal + services</li>
+              <li><strong>/conversations</strong> — recuperer les transcriptions, enregistrements, metadonnees</li>
+              <li><strong>/appointments, /orders, /reservations, /contacts</strong> — services metier</li>
+            </ul>
+
+            <h3>API Dynamic Agent vs Configuration traditionnelle</h3>
+            <table className="lesson-table">
+              <thead><tr><th>Aspect</th><th>API Dynamic Agent</th><th>Configuration traditionnelle</th></tr></thead>
+              <tbody>
+                <tr><td>Appels API</td><td><strong>1</strong></td><td>7+ (projet → instructions → agent → canal → deploiement)</td></tr>
+                <tr><td>Liaison config</td><td>Automatique — le systeme cree et lie tous les objets</td><td>Manuelle — vous devez lier chaque ID de config</td></tr>
+                <tr><td>Temps de deploiement</td><td>Secondes</td><td>Minutes a heures</td></tr>
+                <tr><td>Personnalisation</td><td>Complete — tous les parametres dans un seul payload</td><td>Complete — configurer chaque objet individuellement</td></tr>
+                <tr><td>Ideal pour</td><td>Deploiement rapide, integrations SaaS, demos</td><td>Controle precis, configurations multi-canaux complexes</td></tr>
+              </tbody>
+            </table>
+
             <h3>SDK wiil-js</h3>
-            <p>Installation via npm : <strong>npm install wiil-js</strong></p>
-            <p>Le SDK fournit des méthodes typées pour toutes les opérations API.</p>
-            <div className="lesson-callout lesson-callout--info">
+            <ul>
+              <li><strong>Installation :</strong> npm install wiil-js</li>
+              <li><strong>Initialisation :</strong> Passer la cle API pour creer une instance client</li>
+              <li><strong>Support TypeScript :</strong> Definitions de types completes pour tous les objets</li>
+              <li><strong>Tous les endpoints API</strong> sont disponibles comme methodes du SDK</li>
+            </ul>
+
+            <div className="lesson-callout lesson-callout--tip">
               <div className="lesson-callout-title">Pour les conversations commerciales</div>
-              <p>Vous n'avez pas besoin de connaître les détails de l'API — sachez simplement que Wiil peut s'intégrer à n'importe quel stack technologique existant via API.</p>
+              <p>Quand le CTO d'un prospect pose des questions sur l'integration, dites : "Wiil a une API REST complete et un SDK JavaScript. Vos developpeurs peuvent deployer un assistant IA avec un seul appel API via notre endpoint Dynamic Agent. Nous supportons aussi les webhooks pour les notifications d'evenements en temps reel."</p>
             </div>
           </>
         ),
